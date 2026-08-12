@@ -13,11 +13,11 @@ const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://toolmonk.net";
 export const metadata: Metadata = {
   title: "Free Online Tools — Calculators, Converters & More | ToolMonk",
   description:
-    `${TOOL_COUNT}+ free online tools for developers, designers, students, and professionals. Calculators, converters, dev tools, generators, and more. No signup required.`,
+    `${TOOL_COUNT} free online tools for developers, designers, students, and professionals. Calculators, converters, dev tools, generators, and more. No signup required.`,
   openGraph: {
     title: "Free Online Tools — Calculators, Converters & More | ToolMonk",
     description:
-      `${TOOL_COUNT}+ free online tools: calculators, converters, developer utilities, generators, and more.`,
+      `${TOOL_COUNT} free online tools: calculators, converters, developer utilities, generators, and more.`,
     url: BASE_URL,
     type: "website",
   },
@@ -92,16 +92,12 @@ export default function HomePage() {
             Every <span className="text-primary" >tool.</span> One place.
           </h1>
 
-          <div
-            className="flex flex-wrap justify-center gap-2 mb-10 animate-fade-up"
+          <p
+            className="font-mono text-sm text-foreground-muted mb-10 animate-fade-up"
             style={{ animationDelay: "90ms" }}
           >
-            {["Calculators", "Converters", "Dev Tools", "PDF Tools", "Image Tools", "Generators", "Compilers", "Design Tools"].map((cat) => (
-              <span key={cat} className="font-mono text-[9px] uppercase tracking-widest text-foreground-muted/50 border border-border px-2.5 py-1">
-                {cat}
-              </span>
-            ))}
-          </div>
+            Free calculators, converters, developer tools, PDF tools, image tools &amp; generators — no signup required.
+          </p>
 
           <div
             className="animate-fade-up relative z-20 mx-auto"
