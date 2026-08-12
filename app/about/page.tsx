@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { getUniqueToolCount, CATEGORIES } from "@/lib/tools/registry";
+
+const TOOL_COUNT = getUniqueToolCount();
+const CAT_COUNT  = CATEGORIES.length;
 
 export const metadata: Metadata = {
   title: "About ToolMonk | Free Online Tools for Everyone",
   description:
-    "ToolMonk is a free utility suite offering 210+ online tools for developers, designers, students, and professionals. Includes online compilers, comparators, calculators, converters, and more. No signup required.",
+    `ToolMonk is a free utility suite offering ${TOOL_COUNT}+ online tools for developers, designers, students, and professionals. Includes online compilers, comparators, calculators, converters, and more. No signup required.`,
   alternates: { canonical: "https://toolmonk.net/about" },
 };
 
@@ -80,7 +84,7 @@ export default function AboutPage() {
 
         <h2 className="text-lg font-mono text-foreground mt-10 mb-4">What we offer</h2>
         <p className="text-foreground-muted leading-relaxed">
-          210+ tools across 12 categories — calculators, converters, developer utilities, generators,
+          {TOOL_COUNT}+ tools across {CAT_COUNT} categories — calculators, converters, developer utilities, generators,
           design tools, SEO tools, PDF tools, text tools, date &amp; time tools, image tools,{" "}
           <Link href="/comparators" className="text-foreground hover:text-primary transition-colors">comparators</Link>{" "}
           for diffing and comparing code or text side-by-side, and{" "}
