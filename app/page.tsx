@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CATEGORIES, TOOLS } from "@/lib/tools/registry";
+import { CATEGORIES, TOOLS, getUniqueToolCount } from "@/lib/tools/registry";
+
+const TOOL_COUNT = getUniqueToolCount();
 import { SearchBar } from "@/components/ui/SearchBar";
 import { CategoryCard } from "@/components/tool/CategoryCard";
 import { ToolCard } from "@/components/tool/ToolCard";
@@ -11,11 +13,11 @@ const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://toolmonk.net";
 export const metadata: Metadata = {
   title: "ToolMonk | Free Online Tools for Everyone",
   description:
-    "180+ free online tools for developers, designers, students, and professionals. Calculators, converters, dev tools, generators, and more. No signup required.",
+    `${TOOL_COUNT}+ free online tools for developers, designers, students, and professionals. Calculators, converters, dev tools, generators, and more. No signup required.`,
   openGraph: {
     title: "ToolMonk | Free Online Tools for Everyone",
     description:
-      "180+ free online tools: calculators, converters, developer utilities, generators, and more.",
+      `${TOOL_COUNT}+ free online tools: calculators, converters, developer utilities, generators, and more.`,
     url: BASE_URL,
     type: "website",
   },
