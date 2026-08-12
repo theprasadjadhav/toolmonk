@@ -86,12 +86,18 @@ export default function HomePage() {
           </p>
 
           <h1
-            className="font-mono text-3xl sm:text-4xl md:text-5xl text-foreground leading-tight tracking-tight mb-10 animate-fade-up"
+            className="font-mono text-3xl sm:text-4xl md:text-5xl text-foreground leading-tight tracking-tight mb-5 animate-fade-up"
             style={{ animationDelay: "60ms" }}
           >
             Every <span className="text-primary" >tool.</span> One place.
-            <br />
           </h1>
+
+          <p
+            className="font-mono text-sm text-foreground-muted mb-10 animate-fade-up"
+            style={{ animationDelay: "90ms" }}
+          >
+            Free calculators, converters, developer tools, PDF tools, image tools &amp; generators — no signup required.
+          </p>
 
           <div
             className="animate-fade-up relative z-20 mx-auto"
