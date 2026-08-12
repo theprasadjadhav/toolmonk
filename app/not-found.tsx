@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CATEGORIES } from "@/lib/tools/registry";
+import { CATEGORIES, getRoundedToolCount } from "@/lib/tools/registry";
+
+const ROUNDED_COUNT = getRoundedToolCount();
 
 export const metadata: Metadata = {
   title: "404 — Page Not Found | ToolMonk",
-  description: "The page you're looking for doesn't exist. Browse 180+ free online tools at ToolMonk.",
+  description: `The page you're looking for doesn't exist. Browse ${ROUNDED_COUNT}+ free online tools at ToolMonk.`,
   robots: { index: false, follow: true },
 };
 
@@ -28,7 +30,7 @@ export default function NotFound() {
           The URL may be mistyped, or the page may have been moved or removed.
           All{" "}
           <Link href="/all-tools" className="text-primary hover:underline">
-            180+ tools
+            {ROUNDED_COUNT}+ tools
           </Link>{" "}
           are still available.
         </p>

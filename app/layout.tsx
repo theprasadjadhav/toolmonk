@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { getRoundedToolCount } from "@/lib/tools/registry";
+
+const ROUNDED_COUNT = getRoundedToolCount();
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import "./globals.css";
@@ -16,7 +19,7 @@ export const metadata: Metadata = {
     template: "%s | ToolMonk",
   },
   description:
-    "180+ free online tools for developers, designers, students, and professionals. Calculators, converters, dev tools, generators, and more. No signup required.",
+    `${ROUNDED_COUNT}+ free online tools for developers, designers, students, and professionals. Calculators, converters, dev tools, generators, and more. No signup required.`,
   keywords: [
     "free online tools",
     "calculator",

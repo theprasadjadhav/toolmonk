@@ -2,9 +2,12 @@ import { ImageResponse } from "next/og";
 import fs from "fs";
 import path from "path";
 import { BRAND_NAME, BRAND_DOMAIN, OG_ACCENT, LOGO_PUBLIC_FILE } from "@/lib/brand";
+import { getRoundedToolCount } from "@/lib/tools/registry";
+
+const ROUNDED_COUNT = getRoundedToolCount();
 
 export const runtime = "nodejs";
-export const alt = `${BRAND_NAME} — 180+ utility tools at one place.`;
+export const alt = `${BRAND_NAME} — ${ROUNDED_COUNT}+ utility tools at one place.`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -21,7 +24,7 @@ const FEATURES = [
   { color: OG_ACCENT,  label: "Zero Signup"     },
   { color: "#3E9B72",  label: "100% Free"        },
   { color: "#4A7FB5",  label: "13 Categories"    },
-  { color: "#7A5EA8",  label: "180+ Tools"       },
+  { color: "#7A5EA8",  label: `${ROUNDED_COUNT}+ Tools` },
 ];
 
 export default function Image() {
@@ -79,7 +82,7 @@ export default function Image() {
             {/* Title */}
             <div style={{ display: "flex", flexDirection: "column", marginBottom: 20 }}>
               <span style={{ color: "#f0f0f8", fontSize: 70, fontWeight: 700, lineHeight: 1.0, letterSpacing: "-0.03em" }}>
-                180+ utility tools
+                {ROUNDED_COUNT}+ utility tools
               </span>
               <span style={{ color: "#d63b37", fontSize: 70, fontWeight: 700, lineHeight: 1.06, letterSpacing: "-0.03em" }}>
                 at one place.

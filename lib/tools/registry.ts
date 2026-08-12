@@ -3207,6 +3207,11 @@ export function getUniqueToolCount(): number {
   return TOOLS.filter((t) => !t.aliasOf).length;
 }
 
+/** Tool count rounded down to the nearest 10, for use in marketing copy (e.g. "180+") */
+export function getRoundedToolCount(): number {
+  return Math.floor(getUniqueToolCount() / 10) * 10;
+}
+
 /** Returns all paths for the sitemap */
 export function getAllPaths(): string[] {
   return [
