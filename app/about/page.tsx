@@ -84,7 +84,7 @@ export default function AboutPage() {
 
         <h2 className="text-lg font-mono text-foreground mt-10 mb-4">What we offer</h2>
         <p className="text-foreground-muted leading-relaxed">
-          {TOOL_COUNT} tools across {CAT_COUNT} categories — calculators, converters, developer utilities, generators,
+          {TOOL_COUNT}{" "}tools across{" "}{CAT_COUNT}{" "}categories — calculators, converters, developer utilities, generators,
           design tools, SEO tools, PDF tools, text tools, date &amp; time tools, image tools,{" "}
           <Link href="/comparators" className="text-foreground hover:text-primary transition-colors">comparators</Link>{" "}
           for diffing and comparing code or text side-by-side, and{" "}
