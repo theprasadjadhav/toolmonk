@@ -96,7 +96,7 @@ export default function HomePage() {
             className="font-mono text-sm text-foreground-muted mb-10 animate-fade-up"
             style={{ animationDelay: "90ms" }}
           >
-            Calculators, converters, developer tools, PDF tools, image tools &amp; generators — all free, all in your browser.
+            Free online calculators, converters, developer tools, PDF tools, image tools, generators &amp; more — all in your browser.
           </p>
 
           <div
