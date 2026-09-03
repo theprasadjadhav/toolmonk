@@ -39,7 +39,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
 
     // Tool pages
-    ...TOOLS.map((tool) => ({
+    ...TOOLS.filter((t) => !t.aliasOf).map((tool) => ({
       url: `${BASE_URL}${tool.path}`,
       changeFrequency: "monthly" as const,
       priority: tool.featured ? 0.8 : 0.6,
