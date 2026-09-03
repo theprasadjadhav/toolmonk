@@ -15,7 +15,12 @@ export function generateToolMetadata(slug: string, path?: string): Metadata {
   if (!tool) return {};
 
   const title = tool.title;
-  const url = `${BASE_URL}${tool.path}`;
+
+  // Alias tools point their canonical to the primary tool
+  const primaryTool = tool.aliasOf
+    ? TOOLS.find((t) => t.slug === tool.aliasOf && !t.aliasOf) ?? tool
+    : tool;
+  const canonicalUrl = `${BASE_URL}${primaryTool.path}`;
 
   return {
     title,
@@ -24,7 +29,7 @@ export function generateToolMetadata(slug: string, path?: string): Metadata {
     openGraph: {
       title,
       description: tool.description,
-      url,
+      url: canonicalUrl,
       siteName: SITE_NAME,
       type: "website",
     },
@@ -34,7 +39,7 @@ export function generateToolMetadata(slug: string, path?: string): Metadata {
       description: tool.description,
     },
     alternates: {
-      canonical: url,
+      canonical: canonicalUrl,
     },
   };
 }
