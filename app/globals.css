@@ -176,11 +176,13 @@ body {
 }
 
 
-/* No focus color changes */
-*:focus,
+/* Hide focus ring for mouse/touch; show for keyboard navigation */
+*:focus {
+  outline: none;
+}
 *:focus-visible {
-  outline: none !important;
-  box-shadow: none !important;
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
 
 /* Hide scrollbar on code highlight overlay */
