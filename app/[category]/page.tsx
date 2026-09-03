@@ -7,7 +7,6 @@ import {
   getCategoryStaticParams,
 } from "@/lib/tools/registry";
 import { generateCategoryMetadata } from "@/lib/seo/metadata";
-import { buildBreadcrumbSchema } from "@/lib/seo/structured-data";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { SubcategoryCard } from "@/components/tool/CategoryCard";
 import { ToolCard } from "@/components/tool/ToolCard";
@@ -43,17 +42,8 @@ export default async function CategoryPage({ params }: PageProps) {
     category.slug as Parameters<typeof getFlatToolsByCategory>[0]
   );
 
-  const breadcrumbSchema = buildBreadcrumbSchema([
-    { name: "Home", path: "/" },
-    { name: category.title, path: category.path },
-  ]);
-
   return (
     <div className="min-h-screen bg-surface">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
       {/* Breadcrumb */}
       <div className="border-b border-border py-4 px-4">
         <div className={adsConfig.enabled ? "mx-auto w-full max-w-7xl" : "mx-auto w-full max-w-5xl"}>
