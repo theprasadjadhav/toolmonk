@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | ToolMonk",
+  title: "Terms of Service",
   description: "ToolMonk terms of service. Free to use for personal and commercial purposes, no account required. Covers data handling commitments, prohibited use, and warranty disclaimer.",
   alternates: { canonical: "https://toolmonk.net/terms" },
 };

@@ -11,11 +11,11 @@ import { buildWebsiteSchema, buildOrganizationSchema } from "@/lib/seo/structure
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://toolmonk.net";
 
 export const metadata: Metadata = {
-  title: "Free Online Tools — Calculators, Converters & More | ToolMonk",
+  title: "Free Online Tools — Calculators, Converters & More",
   description:
     `${TOOL_COUNT} free online tools for developers, designers, students, and professionals. Calculators, converters, dev tools, generators, and more. No signup required.`,
   openGraph: {
-    title: "Free Online Tools — Calculators, Converters & More | ToolMonk",
+    title: "Free Online Tools — Calculators, Converters & More",
     description:
       `${TOOL_COUNT} free online tools: calculators, converters, developer utilities, generators, and more.`,
     url: BASE_URL,

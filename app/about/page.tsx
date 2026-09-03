@@ -6,7 +6,7 @@ const TOOL_COUNT = getUniqueToolCount();
 const CAT_COUNT  = CATEGORIES.length;
 
 export const metadata: Metadata = {
-  title: "About ToolMonk | Free Online Tools for Everyone",
+  title: "About",
   description:
     `ToolMonk is a free utility suite offering ${TOOL_COUNT} online tools for developers, designers, students, and professionals. Includes online compilers, comparators, calculators, converters, and more. No signup required.`,
   alternates: { canonical: "https://toolmonk.net/about" },
