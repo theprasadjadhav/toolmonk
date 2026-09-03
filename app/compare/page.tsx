@@ -2,11 +2,13 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { COMPARISONS } from "@/lib/comparisons/data";
 
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://toolmonk.net";
+
 export const metadata: Metadata = {
   title: "Comparisons",
   description:
     "Head-to-head comparisons of popular tools, programming languages, formats, and concepts. Understand the trade-offs and choose the right option for your use case.",
-  alternates: { canonical: "https://toolmonk.net/compare" },
+  alternates: { canonical: `${BASE_URL}/compare` },
 };
 
 function formatDate(iso: string): string {

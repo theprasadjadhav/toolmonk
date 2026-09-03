@@ -2,11 +2,13 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { ARTICLES } from "@/lib/blog/articles";
 
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://toolmonk.net";
+
 export const metadata: Metadata = {
   title: "Blog & Resources",
   description:
     "Guides, explainers, and tutorials that complement ToolMonk's free online tools. Learn the formulas, concepts, and best practices behind the calculators, compilers, converters, and comparators you use.",
-  alternates: { canonical: "https://toolmonk.net/blog" },
+  alternates: { canonical: `${BASE_URL}/blog` },
 };
 
 function formatDate(iso: string): string {

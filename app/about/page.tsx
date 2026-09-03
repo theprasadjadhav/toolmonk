@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getUniqueToolCount, CATEGORIES } from "@/lib/tools/registry";
 
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://toolmonk.net";
+
 const TOOL_COUNT = getUniqueToolCount();
 const CAT_COUNT  = CATEGORIES.length;
 
@@ -9,7 +11,7 @@ export const metadata: Metadata = {
   title: "About",
   description:
     `ToolMonk is a free utility suite offering ${TOOL_COUNT} online tools for developers, designers, students, and professionals. Includes online compilers, comparators, calculators, converters, and more. No signup required.`,
-  alternates: { canonical: "https://toolmonk.net/about" },
+  alternates: { canonical: `${BASE_URL}/about` },
 };
 
 const SERVER_TOOLS = [

@@ -4,6 +4,8 @@ import type { Metadata } from "next";
 import { ARTICLES, getArticle } from "@/lib/blog/articles";
 import { TOOLS } from "@/lib/tools/registry";
 
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://toolmonk.net";
+
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
@@ -20,12 +22,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: article.title,
     description: article.description,
-    authors: [{ name: "ToolMonk", url: "https://toolmonk.net" }],
-    alternates: { canonical: `https://toolmonk.net/blog/${article.slug}` },
+    authors: [{ name: "ToolMonk", url: BASE_URL }],
+    alternates: { canonical: `${BASE_URL}/blog/${article.slug}` },
     openGraph: {
       title: article.title,
       description: article.description,
-      url: `https://toolmonk.net/blog/${article.slug}`,
+      url: `${BASE_URL}/blog/${article.slug}`,
       type: "article",
       publishedTime: article.publishedAt,
     },

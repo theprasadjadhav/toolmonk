@@ -4,6 +4,8 @@ import type { Metadata } from "next";
 import { COMPARISONS, getComparison } from "@/lib/comparisons/data";
 import { TOOLS } from "@/lib/tools/registry";
 
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://toolmonk.net";
+
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
@@ -19,11 +21,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: c.title,
     description: c.description,
-    alternates: { canonical: `https://toolmonk.net/compare/${slug}` },
+    alternates: { canonical: `${BASE_URL}/compare/${slug}` },
     openGraph: {
       title: c.title,
       description: c.description,
-      url: `https://toolmonk.net/compare/${slug}`,
+      url: `${BASE_URL}/compare/${slug}`,
       type: "article",
       publishedTime: c.publishedAt,
     },
