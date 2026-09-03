@@ -92,15 +92,3 @@ export function buildOrganizationSchema() {
   };
 }
 
-export function buildHowToSchema(toolTitle: string, steps: string[]) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "HowTo",
-    name: `How to use the ${toolTitle}`,
-    step: steps.map((stepText, index) => ({
-      "@type": "HowToStep",
-      position: index + 1,
-      text: stepText.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim(),
-    })),
-  };
-}

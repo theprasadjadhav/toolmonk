@@ -6,7 +6,7 @@ import { HowToUse } from "./HowToUse";
 import { FAQ } from "./FAQ";
 import { ToolSections } from "./ToolSection";
 import { RelatedTools } from "./RelatedTools";
-import { buildSoftwareAppSchema, buildHowToSchema, buildFAQSchema } from "@/lib/seo/structured-data";
+import { buildSoftwareAppSchema, buildFAQSchema } from "@/lib/seo/structured-data";
 import { CATEGORIES } from "@/lib/tools/registry";
 import { getToolIcon } from "@/components/icons";
 import { ToolPanel } from "./ToolPanel";
@@ -27,7 +27,6 @@ export function ToolContainer({
   sections,
 }: ToolContainerProps) {
   const schema = buildSoftwareAppSchema(tool);
-  const howToSchema = howToSteps && howToSteps.length > 0 ? buildHowToSchema(tool.title, howToSteps) : null;
   const faqSchema = faqs && faqs.length > 0 ? buildFAQSchema(faqs) : null;
   const categoryColor =
     CATEGORIES.find((c) => c.slug === tool.category)?.color ?? "#6366f1";
@@ -39,12 +38,6 @@ export function ToolContainer({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
-      {howToSchema && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }}
-        />
-      )}
       {faqSchema && (
         <script
           type="application/ld+json"
