@@ -88,7 +88,6 @@ export function buildOrganizationSchema() {
       url: `${BASE_URL}${ICON_PATH}`,
     },
     description: BRAND_DESCRIPTION,
-    sameAs: [],
   };
 }
 
