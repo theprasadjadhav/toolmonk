@@ -177,12 +177,13 @@ body {
 
 
 /* Hide focus ring for mouse/touch; show for keyboard navigation */
-*:focus {
+*:focus:not(:focus-visible) {
   outline: none;
+  box-shadow: none;
 }
 *:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 2px;
+  outline: 2px solid var(--primary) !important;
+  outline-offset: 2px !important;
 }
 
 /* Hide scrollbar on code highlight overlay */
