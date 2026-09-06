@@ -5,6 +5,7 @@ const ROUNDED_COUNT = getRoundedToolCount();
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import "./globals.css";
+import "./focus.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { AdProvider } from "@/components/ads/AdProvider";

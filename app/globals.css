@@ -176,17 +176,8 @@ body {
 }
 
 
-/* Hide focus ring for mouse/touch; show for keyboard navigation */
-*:focus:not(:focus-visible) {
-  outline: none;
-  box-shadow: none;
-}
-:root *:focus-visible {
-  outline-style: solid !important;
-  outline-width: 2px !important;
-  outline-color: var(--primary) !important;
-  outline-offset: 2px !important;
-}
+/* Focus indicators are in focus.css (imported separately to stay
+   un-layered and beat Tailwind's outline-none utility) */
 
 /* Hide scrollbar on code highlight overlay */
 .code-highlight-layer {

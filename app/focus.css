@@ -1,0 +1,14 @@
+/* Focus indicators — imported AFTER Tailwind so these rules are
+   un-layered and beat any @layer utilities rule unconditionally. */
+
+*:focus:not(:focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+
+*:focus-visible {
+  outline-style: solid !important;
+  outline-width: 2px !important;
+  outline-color: var(--primary) !important;
+  outline-offset: 2px !important;
+}
