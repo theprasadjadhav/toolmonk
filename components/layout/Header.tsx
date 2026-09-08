@@ -141,6 +141,7 @@ export function Header() {
 
   const primaryCategories = CATEGORIES.filter((c) => PRIMARY_NAV.includes(c.slug));
   const [catDropdownOpen, setCatDropdownOpen] = useState(false);
+  const showInlineCategories = isHomePage || pathname === "/all-tools";
 
   const results =
     query.length >= 2
@@ -185,39 +186,8 @@ export function Header() {
             className="hidden md:flex items-center gap-0.5"
             aria-label="Main navigation"
           >
-            {/* Categories dropdown — all pages */}
-            <div data-cat-dropdown className="relative">
-              <button
-                onClick={() => setCatDropdownOpen((v) => !v)}
-                aria-expanded={catDropdownOpen}
-                className="px-3 py-2 font-mono text-[11px] tracking-wider text-foreground-muted hover:text-foreground transition-colors rounded-md hover:bg-surface-muted flex items-center gap-1"
-              >
-                categories
-                <svg className="w-2.5 h-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
-                  <path strokeLinecap="round" strokeLinejoin="round" d={catDropdownOpen ? "M5 15l7-7 7 7" : "M19 9l-7 7-7-7"} />
-                </svg>
-              </button>
-              {catDropdownOpen && (
-                <div className="absolute top-full left-0 mt-1 w-80 border border-border bg-surface shadow-2xl z-50 p-3 grid grid-cols-2 gap-1">
-                  {CATEGORIES.map((cat) => {
-                    const Icon = getCategoryIcon(cat.slug);
-                    return (
-                      <Link
-                        key={cat.slug}
-                        href={cat.path}
-                        onClick={() => setCatDropdownOpen(false)}
-                        className="flex items-center gap-2.5 px-3 py-2 font-mono text-[11px] text-foreground-muted hover:text-foreground hover:bg-surface-muted transition-colors"
-                      >
-                        <span className="shrink-0 text-foreground-muted"><Icon size={13} /></span>
-                        <span className="truncate">{cat.title.toLowerCase()}</span>
-                      </Link>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-
-            {isHomePage && primaryCategories.map((cat) => (
+            {/* Homepage & /all-tools: inline primary categories */}
+            {showInlineCategories && primaryCategories.map((cat) => (
               <Link
                 key={cat.slug}
                 href={cat.path}
@@ -227,75 +197,109 @@ export function Header() {
               </Link>
             ))}
 
-            {/* Search bar — hidden on homepage */}
-            {!isHomePage && (
-              <div ref={desktopSearchRef} className="relative mx-1.5">
-                <div className="relative">
-                  <span
-                    className="absolute left-2.5 top-1/2 -translate-y-1/2 text-foreground-muted/50 pointer-events-none"
-                    aria-hidden="true"
-                  >
-                    <svg
-                      className="w-3 h-3"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                      strokeWidth={2}
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-                      />
-                    </svg>
-                  </span>
-                  <input
-                    type="text"
-                    value={query}
-                    onChange={(e) => {
-                      setQuery(e.target.value);
-                      setDropdownOpen(true);
-                    }}
-                    onFocus={() => setDropdownOpen(true)}
-                    onKeyDown={(e) => e.key === "Escape" && setDropdownOpen(false)}
-                    placeholder="Search tools..."
-                    autoComplete="off"
-                    aria-label="Search tools"
-                    className="w-72 pl-7 pr-6 py-1.5 font-mono text-[11px] bg-surface-muted border border-border text-foreground placeholder:text-foreground-muted/50 focus:border-foreground-muted/40 transition-colors"
-                  />
-                  {query.length > 0 && (
-                    <button
-                      onClick={clearSearch}
-                      aria-label="Clear search"
-                      className="absolute right-2 top-1/2 -translate-y-1/2 text-foreground-muted/50 hover:text-foreground-muted transition-colors"
+            {/* Other pages: search bar + categories dropdown */}
+            {!showInlineCategories && (
+              <>
+                <div ref={desktopSearchRef} className="relative mx-1.5">
+                  <div className="relative">
+                    <span
+                      className="absolute left-2.5 top-1/2 -translate-y-1/2 text-foreground-muted/50 pointer-events-none"
+                      aria-hidden="true"
                     >
                       <svg
-                        className="w-2.5 h-2.5"
+                        className="w-3 h-3"
                         fill="none"
                         viewBox="0 0 24 24"
                         stroke="currentColor"
-                        aria-hidden="true"
+                        strokeWidth={2}
                       >
                         <path
                           strokeLinecap="round"
                           strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M6 18L18 6M6 6l12 12"
+                          d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
                         />
                       </svg>
-                    </button>
+                    </span>
+                    <input
+                      type="text"
+                      value={query}
+                      onChange={(e) => {
+                        setQuery(e.target.value);
+                        setDropdownOpen(true);
+                      }}
+                      onFocus={() => setDropdownOpen(true)}
+                      onKeyDown={(e) => e.key === "Escape" && setDropdownOpen(false)}
+                      placeholder="Search tools..."
+                      autoComplete="off"
+                      aria-label="Search tools"
+                      className="w-72 pl-7 pr-6 py-1.5 font-mono text-[11px] bg-surface-muted border border-border text-foreground placeholder:text-foreground-muted/50 focus:border-foreground-muted/40 transition-colors"
+                    />
+                    {query.length > 0 && (
+                      <button
+                        onClick={clearSearch}
+                        aria-label="Clear search"
+                        className="absolute right-2 top-1/2 -translate-y-1/2 text-foreground-muted/50 hover:text-foreground-muted transition-colors"
+                      >
+                        <svg
+                          className="w-2.5 h-2.5"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                          aria-hidden="true"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M6 18L18 6M6 6l12 12"
+                          />
+                        </svg>
+                      </button>
+                    )}
+                  </div>
+                  {dropdownOpen && query.length >= 2 && (
+                    <div className="absolute top-full left-0 mt-1 w-72 z-50">
+                      <SearchDropdown
+                        results={results}
+                        query={query}
+                        onNavigate={handleNavigate}
+                      />
+                    </div>
                   )}
                 </div>
-                {dropdownOpen && query.length >= 2 && (
-                  <div className="absolute top-full left-0 mt-1 w-72 z-50">
-                    <SearchDropdown
-                      results={results}
-                      query={query}
-                      onNavigate={handleNavigate}
-                    />
-                  </div>
-                )}
-              </div>
+
+                {/* Categories dropdown */}
+                <div data-cat-dropdown className="relative">
+                  <button
+                    onClick={() => setCatDropdownOpen((v) => !v)}
+                    aria-expanded={catDropdownOpen}
+                    className="px-3 py-2 font-mono text-[11px] tracking-wider text-foreground-muted hover:text-foreground transition-colors rounded-md hover:bg-surface-muted flex items-center gap-1"
+                  >
+                    categories
+                    <svg className="w-2.5 h-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                      <path strokeLinecap="round" strokeLinejoin="round" d={catDropdownOpen ? "M5 15l7-7 7 7" : "M19 9l-7 7-7-7"} />
+                    </svg>
+                  </button>
+                  {catDropdownOpen && (
+                    <div className="absolute top-full right-0 mt-1 w-80 border border-border bg-surface shadow-2xl z-50 p-3 grid grid-cols-2 gap-1">
+                      {CATEGORIES.map((cat) => {
+                        const Icon = getCategoryIcon(cat.slug);
+                        return (
+                          <Link
+                            key={cat.slug}
+                            href={cat.path}
+                            onClick={() => setCatDropdownOpen(false)}
+                            className="flex items-center gap-2.5 px-3 py-2 font-mono text-[11px] text-foreground-muted hover:text-foreground hover:bg-surface-muted transition-colors"
+                          >
+                            <span className="shrink-0 text-foreground-muted"><Icon size={13} /></span>
+                            <span className="truncate">{cat.title.toLowerCase()}</span>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              </>
             )}
 
             <Link
@@ -553,6 +557,18 @@ export function Header() {
                 </Link>
               );
             })}
+            <Link
+              href="/all-tools"
+              onClick={() => setMenuOpen(false)}
+              className="flex items-center gap-2.5 px-3 py-2.5 font-mono text-xs text-primary hover:text-primary-hover hover:bg-surface-elevated rounded-md transition-colors"
+            >
+              <span className="shrink-0">
+                <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z" />
+                </svg>
+              </span>
+              <span className="truncate">all tools</span>
+            </Link>
           </div>
         </nav>
       )}
