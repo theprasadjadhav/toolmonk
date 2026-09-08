@@ -111,7 +111,8 @@ export function Header() {
   // Close categories dropdown on outside click
   useEffect(() => {
     function onMouseDown(e: MouseEvent) {
-      if (catDropdownRef.current && !catDropdownRef.current.contains(e.target as Node)) {
+      const el = document.querySelector("[data-cat-dropdown]");
+      if (el && !el.contains(e.target as Node)) {
         setCatDropdownOpen(false);
       }
     }
@@ -140,7 +141,6 @@ export function Header() {
 
   const primaryCategories = CATEGORIES.filter((c) => PRIMARY_NAV.includes(c.slug));
   const [catDropdownOpen, setCatDropdownOpen] = useState(false);
-  const catDropdownRef = useRef<HTMLDivElement>(null);
 
   const results =
     query.length >= 2
@@ -186,7 +186,7 @@ export function Header() {
             aria-label="Main navigation"
           >
             {/* Categories dropdown — all pages */}
-            <div ref={catDropdownRef} className="relative">
+            <div data-cat-dropdown className="relative">
               <button
                 onClick={() => setCatDropdownOpen((v) => !v)}
                 aria-expanded={catDropdownOpen}
