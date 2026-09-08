@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { CATEGORIES, getUniqueToolCount } from "@/lib/tools/registry";
+import { CATEGORIES, TOOLS, getUniqueToolCount } from "@/lib/tools/registry";
+import { buildItemListSchema, buildBreadcrumbSchema } from "@/lib/seo/structured-data";
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://toolmonk.net";
 import { AllToolsPage } from "@/components/tool/AllToolsPage";
@@ -21,5 +22,21 @@ export async function generateMetadata(
 }
 
 export default function AllToolsRoute() {
-  return <AllToolsPage />;
+  const items = TOOLS.filter((t) => !t.aliasOf).map((t) => ({
+    name: t.title,
+    url: `${BASE_URL}${t.path}`,
+  }));
+  const itemListSchema = buildItemListSchema("All Tools", `${BASE_URL}/all-tools`, items);
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "All Tools", path: "/all-tools" },
+  ]);
+
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <AllToolsPage />
+    </>
+  );
 }
