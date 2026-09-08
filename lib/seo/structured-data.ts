@@ -56,10 +56,27 @@ export function buildFAQSchema(faqs: FAQItem[]) {
   };
 }
 
+const APP_CATEGORY_MAP: Record<string, string> = {
+  calculators: "FinanceApplication",
+  converters: "UtilitiesApplication",
+  "dev-tools": "DeveloperApplication",
+  "text-tools": "UtilitiesApplication",
+  generators: "UtilitiesApplication",
+  "image-tools": "MultimediaApplication",
+  "pdf-tools": "BusinessApplication",
+  "date-time-tools": "UtilitiesApplication",
+  "seo-tools": "BusinessApplication",
+  "design-tools": "DesignApplication",
+  "utility-tools": "UtilitiesApplication",
+  comparators: "DeveloperApplication",
+  compilers: "DeveloperApplication",
+};
+
 export function buildSoftwareAppSchema(tool: {
   title: string;
   description: string;
   path: string;
+  category?: string;
 }) {
   return {
     "@context": "https://schema.org",
@@ -67,12 +84,16 @@ export function buildSoftwareAppSchema(tool: {
     name: tool.title,
     description: tool.description,
     url: `${BASE_URL}${tool.path}`,
-    applicationCategory: "UtilitiesApplication",
+    image: `${BASE_URL}${tool.path}/opengraph-image`,
+    applicationCategory:
+      APP_CATEGORY_MAP[tool.category ?? ""] ?? "UtilitiesApplication",
     operatingSystem: "Web",
+    author: { "@type": "Organization", name: BRAND_NAME, url: BASE_URL },
     offers: {
       "@type": "Offer",
       price: "0",
       priceCurrency: "USD",
+      availability: "https://schema.org/OnlineOnly",
     },
   };
 }
