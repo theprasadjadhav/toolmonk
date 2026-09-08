@@ -6,6 +6,7 @@ import { HowToUse } from "./HowToUse";
 import { FAQ } from "./FAQ";
 import { ToolSections } from "./ToolSection";
 import { RelatedTools } from "./RelatedTools";
+import { RelatedArticles } from "./RelatedArticles";
 import { buildSoftwareAppSchema, buildFAQSchema } from "@/lib/seo/structured-data";
 import { CATEGORIES } from "@/lib/tools/registry";
 import { getToolIcon } from "@/components/icons";
@@ -95,6 +96,8 @@ export function ToolContainer({
               {faqs && faqs.length > 0 && <FAQ items={faqs} />}
 
               <RelatedTools slugs={tool.relatedSlugs} />
+
+              <RelatedArticles toolSlug={tool.slug} />
             </main>
 
             {adsConfig.enabled && (
