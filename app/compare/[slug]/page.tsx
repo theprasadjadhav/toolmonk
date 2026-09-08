@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { COMPARISONS, getComparison } from "@/lib/comparisons/data";
 import { TOOLS } from "@/lib/tools/registry";
+import { buildArticleSchema, buildBreadcrumbSchema } from "@/lib/seo/structured-data";
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://toolmonk.net";
 
@@ -41,8 +42,18 @@ export default async function ComparisonPage({ params }: PageProps) {
     .map((s) => TOOLS.find((t) => t.slug === s))
     .filter(Boolean);
 
+  const articleSchema = buildArticleSchema(c);
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Compare", path: "/compare" },
+    { name: c.title, path: `/compare/${c.slug}` },
+  ]);
+
   return (
-    <div className="min-h-screen bg-surface">
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <div className="min-h-screen bg-surface">
       {/* Breadcrumb */}
       <div className="border-b border-border py-4 px-4">
         <div className="mx-auto w-full max-w-7xl">
@@ -231,5 +242,6 @@ export default async function ComparisonPage({ params }: PageProps) {
         </div>
       </div>
     </div>
+    </>
   );
 }
