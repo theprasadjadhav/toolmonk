@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { ARTICLES, getArticle } from "@/lib/blog/articles";
 import { TOOLS } from "@/lib/tools/registry";
+import { buildBlogPostingSchema, buildBreadcrumbSchema } from "@/lib/seo/structured-data";
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://toolmonk.net";
 
@@ -50,8 +51,18 @@ export default async function BlogArticlePage({ params }: PageProps) {
   const otherArticles = ARTICLES.filter((a) => a.slug !== article.slug).slice(0, 3);
   const relatedTool = article.toolSlug ? TOOLS.find((t) => t.slug === article.toolSlug) : null;
 
+  const blogSchema = buildBlogPostingSchema(article);
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Blog", path: "/blog" },
+    { name: article.title, path: `/blog/${article.slug}` },
+  ]);
+
   return (
-    <div className="min-h-screen bg-surface">
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(blogSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <div className="min-h-screen bg-surface">
       {/* Breadcrumb */}
       <div className="border-b border-border py-4 px-4">
         <div className="mx-auto w-full max-w-7xl">
@@ -172,5 +183,6 @@ export default async function BlogArticlePage({ params }: PageProps) {
         </div>
       </div>
     </div>
+    </>
   );
 }
