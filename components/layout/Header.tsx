@@ -108,12 +108,24 @@ export function Header() {
     return () => document.removeEventListener("mousedown", onMouseDown);
   }, []);
 
+  // Close categories dropdown on outside click
+  useEffect(() => {
+    function onMouseDown(e: MouseEvent) {
+      if (catDropdownRef.current && !catDropdownRef.current.contains(e.target as Node)) {
+        setCatDropdownOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", onMouseDown);
+    return () => document.removeEventListener("mousedown", onMouseDown);
+  }, []);
+
   // Reset search on route change
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setQuery("");
     setDropdownOpen(false);
     setMobileSearchOpen(false);
+    setCatDropdownOpen(false);
   }, [pathname]);
 
   const toggleTheme = () => {
@@ -127,6 +139,8 @@ export function Header() {
   };
 
   const primaryCategories = CATEGORIES.filter((c) => PRIMARY_NAV.includes(c.slug));
+  const [catDropdownOpen, setCatDropdownOpen] = useState(false);
+  const catDropdownRef = useRef<HTMLDivElement>(null);
 
   const results =
     query.length >= 2
@@ -171,6 +185,38 @@ export function Header() {
             className="hidden md:flex items-center gap-0.5"
             aria-label="Main navigation"
           >
+            {/* Categories dropdown — all pages */}
+            <div ref={catDropdownRef} className="relative">
+              <button
+                onClick={() => setCatDropdownOpen((v) => !v)}
+                aria-expanded={catDropdownOpen}
+                className="px-3 py-2 font-mono text-[11px] tracking-wider text-foreground-muted hover:text-foreground transition-colors rounded-md hover:bg-surface-muted flex items-center gap-1"
+              >
+                categories
+                <svg className="w-2.5 h-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" d={catDropdownOpen ? "M5 15l7-7 7 7" : "M19 9l-7 7-7-7"} />
+                </svg>
+              </button>
+              {catDropdownOpen && (
+                <div className="absolute top-full left-0 mt-1 w-80 border border-border bg-surface shadow-2xl z-50 p-3 grid grid-cols-2 gap-1">
+                  {CATEGORIES.map((cat) => {
+                    const Icon = getCategoryIcon(cat.slug);
+                    return (
+                      <Link
+                        key={cat.slug}
+                        href={cat.path}
+                        onClick={() => setCatDropdownOpen(false)}
+                        className="flex items-center gap-2.5 px-3 py-2 font-mono text-[11px] text-foreground-muted hover:text-foreground hover:bg-surface-muted transition-colors"
+                      >
+                        <span className="shrink-0 text-foreground-muted"><Icon size={13} /></span>
+                        <span className="truncate">{cat.title.toLowerCase()}</span>
+                      </Link>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
             {isHomePage && primaryCategories.map((cat) => (
               <Link
                 key={cat.slug}
