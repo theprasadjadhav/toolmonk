@@ -7,6 +7,7 @@ import {
   getCategoryStaticParams,
 } from "@/lib/tools/registry";
 import { generateCategoryMetadata } from "@/lib/seo/metadata";
+import { buildItemListSchema } from "@/lib/seo/structured-data";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { SubcategoryCard } from "@/components/tool/CategoryCard";
 import { ToolCard } from "@/components/tool/ToolCard";
@@ -42,8 +43,16 @@ export default async function CategoryPage({ params }: PageProps) {
     category.slug as Parameters<typeof getFlatToolsByCategory>[0]
   );
 
+  const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://toolmonk.net";
+  const listItems = [
+    ...subcategories.map((s) => ({ name: s.title, url: `${BASE_URL}${s.path}` })),
+    ...flatTools.map((t) => ({ name: t.title, url: `${BASE_URL}${t.path}` })),
+  ];
+  const itemListSchema = buildItemListSchema(category.title, `${BASE_URL}${category.path}`, listItems);
+
   return (
     <div className="min-h-screen bg-surface">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }} />
       {/* Breadcrumb */}
       <div className="border-b border-border py-4 px-4">
         <div className={adsConfig.enabled ? "mx-auto w-full max-w-7xl" : "mx-auto w-full max-w-5xl"}>
