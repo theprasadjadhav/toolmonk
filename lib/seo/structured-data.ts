@@ -91,3 +91,85 @@ export function buildOrganizationSchema() {
   };
 }
 
+export function buildBlogPostingSchema(article: {
+  title: string;
+  description: string;
+  slug: string;
+  publishedAt: string;
+  readingTime: number;
+  content: string;
+}) {
+  const body = stripHtml(article.content);
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: article.title,
+    description: article.description,
+    datePublished: article.publishedAt,
+    url: `${BASE_URL}/blog/${article.slug}`,
+    image: `${BASE_URL}/blog/${article.slug}/opengraph-image`,
+    author: { "@type": "Organization", name: BRAND_NAME, url: BASE_URL },
+    publisher: {
+      "@type": "Organization",
+      name: BRAND_NAME,
+      url: BASE_URL,
+      logo: { "@type": "ImageObject", url: `${BASE_URL}${ICON_PATH}` },
+    },
+    wordCount: body.split(/\s+/).length,
+    timeRequired: `PT${article.readingTime}M`,
+    articleBody: body,
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `${BASE_URL}/blog/${article.slug}`,
+    },
+  };
+}
+
+export function buildItemListSchema(
+  name: string,
+  url: string,
+  items: Array<{ name: string; url: string }>
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name,
+    url,
+    numberOfItems: items.length,
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      url: item.url,
+    })),
+  };
+}
+
+export function buildArticleSchema(article: {
+  title: string;
+  description: string;
+  slug: string;
+  publishedAt: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.title,
+    description: article.description,
+    datePublished: article.publishedAt,
+    url: `${BASE_URL}/compare/${article.slug}`,
+    image: `${BASE_URL}/compare/${article.slug}/opengraph-image`,
+    author: { "@type": "Organization", name: BRAND_NAME, url: BASE_URL },
+    publisher: {
+      "@type": "Organization",
+      name: BRAND_NAME,
+      url: BASE_URL,
+      logo: { "@type": "ImageObject", url: `${BASE_URL}${ICON_PATH}` },
+    },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `${BASE_URL}/compare/${article.slug}`,
+    },
+  };
+}
+
