@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getUniqueToolCount, CATEGORIES } from "@/lib/tools/registry";
+import { buildOrganizationSchema, buildBreadcrumbSchema } from "@/lib/seo/structured-data";
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://toolmonk.net";
 
@@ -48,8 +49,17 @@ const SERVER_TOOLS = [
 ];
 
 export default function AboutPage() {
+  const orgSchema = buildOrganizationSchema();
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "About", path: "/about" },
+  ]);
+
   return (
-    <div className="min-h-screen bg-surface">
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <div className="min-h-screen bg-surface">
       <div className="border-b border-border py-4 px-4">
         <div className="mx-auto w-full max-w-7xl">
           <nav aria-label="Breadcrumb">
@@ -173,5 +183,6 @@ export default function AboutPage() {
         </p>
       </div>
     </div>
+    </>
   );
 }
