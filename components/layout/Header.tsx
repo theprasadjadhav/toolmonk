@@ -141,7 +141,7 @@ export function Header() {
 
   const primaryCategories = CATEGORIES.filter((c) => PRIMARY_NAV.includes(c.slug));
   const [catDropdownOpen, setCatDropdownOpen] = useState(false);
-  const showInlineCategories = isHomePage || pathname === "/all-tools";
+  const showInlineCategories = isHomePage;
 
   const results =
     query.length >= 2
