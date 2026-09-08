@@ -17,10 +17,13 @@ const STATIC_PAGES = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const buildDate = new Date();
+
   return [
     // Static pages
     ...STATIC_PAGES.map(({ path, priority, changeFrequency }) => ({
       url: `${BASE_URL}${path}`,
+      lastModified: buildDate,
       changeFrequency,
       priority,
     })),
@@ -28,6 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Category pages
     ...CATEGORIES.map((cat) => ({
       url: `${BASE_URL}${cat.path}`,
+      lastModified: buildDate,
       changeFrequency: "weekly" as const,
       priority: 0.9,
     })),
@@ -35,6 +39,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Subcategory pages
     ...SUBCATEGORIES.map((sub) => ({
       url: `${BASE_URL}${sub.path}`,
+      lastModified: buildDate,
       changeFrequency: "weekly" as const,
       priority: 0.8,
     })),
@@ -42,6 +47,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Tool pages
     ...TOOLS.filter((t) => !t.aliasOf).map((tool) => ({
       url: `${BASE_URL}${tool.path}`,
+      lastModified: buildDate,
       changeFrequency: "monthly" as const,
       priority: tool.featured ? 0.8 : 0.6,
     })),
