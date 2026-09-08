@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ARTICLES } from "@/lib/blog/articles";
+import { buildItemListSchema, buildBreadcrumbSchema } from "@/lib/seo/structured-data";
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://toolmonk.net";
 
@@ -20,8 +21,21 @@ function formatDate(iso: string): string {
 }
 
 export default function BlogPage() {
+  const itemListSchema = buildItemListSchema(
+    "ToolMonk Blog & Resources",
+    `${BASE_URL}/blog`,
+    ARTICLES.map((a) => ({ name: a.title, url: `${BASE_URL}/blog/${a.slug}` }))
+  );
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Blog", path: "/blog" },
+  ]);
+
   return (
-    <div className="min-h-screen bg-surface">
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <div className="min-h-screen bg-surface">
       {/* Breadcrumb */}
       <div className="border-b border-border py-4 px-4">
         <div className="mx-auto w-full max-w-7xl">
@@ -96,5 +110,6 @@ export default function BlogPage() {
         </div>
       </div>
     </div>
+    </>
   );
 }
