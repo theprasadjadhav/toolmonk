@@ -55,7 +55,7 @@ export const ARTICLES: BlogArticle[] = [
 <li><strong>Arrays</strong> — ordered lists of values, enclosed in square brackets <code>[]</code>. Array elements can be any JSON type, including other arrays or objects.</li>
 </ul>
 <p>JSON supports exactly six value types: <strong>strings</strong> (double-quoted), <strong>numbers</strong> (integer or floating-point), <strong>booleans</strong> (<code>true</code> or <code>false</code>), <strong>null</strong>, <strong>objects</strong>, and <strong>arrays</strong>. There is no date type, no undefined, and no way to include comments — this simplicity is by design and is a key reason JSON is so universally supported.</p>
-<h2>JSON Syntax Rules</h2>
+<h2>What Are the JSON Syntax Rules?</h2>
 <p>A valid JSON document must follow these rules exactly:</p>
 <pre style="background:#1a1a1a;padding:16px;border-radius:8px;font-family:monospace;font-size:14px;color:#e4e4e4;overflow:auto">{
   "name": "Alice",
@@ -75,7 +75,7 @@ export const ARTICLES: BlogArticle[] = [
 <li>No comments — JSON does not support <code>//</code> or <code>/* */</code> style comments.</li>
 <li>Numbers cannot have leading zeros (except <code>0</code> itself or decimals like <code>0.5</code>).</li>
 </ul>
-<h2>Common JSON Mistakes and How to Fix Them</h2>
+<h2>What Are the Most Common JSON Mistakes?</h2>
 <ul>
 <li><strong>Trailing commas</strong> — <code>{"key": "value",}</code> is invalid. Remove the comma after the last item. This is the single most common JSON error.</li>
 <li><strong>Single quotes</strong> — <code>{'key': 'value'}</code> is invalid. Replace all single quotes with double quotes.</li>
@@ -84,11 +84,11 @@ export const ARTICLES: BlogArticle[] = [
 <li><strong>Encoding issues</strong> — JSON must be encoded in UTF-8. If you see garbled characters, check the encoding of the file or response.</li>
 </ul>
 <p>Use a JSON validator to catch these errors before they cause runtime failures. Paste your JSON into a validation tool and it will pinpoint the exact line and character where the syntax breaks.</p>
-<h2>Pretty-Printing and Minifying JSON</h2>
+<h2>How Do You Pretty-Print and Minify JSON?</h2>
 <p>JSON data from APIs is typically <strong>minified</strong> — compressed into a single line with no whitespace to reduce payload size. This is efficient for transmission but unreadable for humans.</p>
 <p><strong>Pretty-printing</strong> (also called "beautifying") adds indentation and line breaks to make the structure visible. In JavaScript: <code>JSON.stringify(data, null, 2)</code> adds 2-space indentation. In Python: <code>json.dumps(data, indent=2)</code>. On the command line: <code>cat file.json | python -m json.tool</code>.</p>
 <p><strong>Minifying</strong> is the reverse — removing all unnecessary whitespace to create the smallest possible payload. This is standard practice for production APIs where bandwidth matters. The two operations are lossless — minifying then pretty-printing produces identical data.</p>
-<h2>JSON vs XML: When to Use Which</h2>
+<h2>When Should You Use JSON vs XML?</h2>
 <p>JSON and XML both represent structured data, but they differ in design philosophy and trade-offs:</p>
 <ul>
 <li><strong>Readability:</strong> JSON is more compact and easier to scan visually. XML is verbose but self-documenting with descriptive tag names.</li>
@@ -98,10 +98,10 @@ export const ARTICLES: BlogArticle[] = [
 <li><strong>Comments:</strong> XML supports comments. JSON does not.</li>
 </ul>
 <p>For <strong>REST APIs and web applications</strong>, JSON is the standard choice — it is lighter, faster to parse, and natively supported by JavaScript. For <strong>document formats, enterprise integrations, and systems requiring strict schema validation</strong>, XML remains relevant (e.g., SVG, XHTML, SOAP, RSS/Atom feeds, Office file formats).</p>
-<h2>How to Validate JSON</h2>
+<h2>How Do You Validate JSON?</h2>
 <p>A JSON validator checks that your data is syntactically correct and conforms to the JSON specification (RFC 8259). Validation catches missing quotes, extra commas, mismatched brackets, invalid escape sequences, and encoding errors that would cause a parse failure at runtime.</p>
 <p>Always validate JSON before sending it to an API, storing it in a database, or committing it to a configuration file. Invalid JSON that slips into production causes silent failures, broken API responses, and difficult-to-debug errors downstream.</p>
-<h2>Working with JSON in Different Languages</h2>
+<h2>How Do You Parse JSON in Different Programming Languages?</h2>
 <ul>
 <li><strong>JavaScript/Node.js:</strong> <code>JSON.parse(string)</code> to read, <code>JSON.stringify(object)</code> to write. Built into the language — no imports needed.</li>
 <li><strong>Python:</strong> <code>import json</code>, then <code>json.loads(string)</code> to read and <code>json.dumps(object)</code> to write.</li>
@@ -183,7 +183,7 @@ export const ARTICLES: BlogArticle[] = [
 <p>URL encoding replaces unsafe characters with a percent sign (<code>%</code>) followed by two hexadecimal digits representing the character's byte value in UTF-8. A space becomes <code>%20</code>, a forward slash becomes <code>%2F</code>, and an ampersand becomes <code>%26</code>.</p>
 <p>For multi-byte characters (non-ASCII), each byte is encoded separately. The euro sign (€), which is 3 bytes in UTF-8 (0xE2 0x82 0xAC), becomes <code>%E2%82%AC</code>.</p>
 <p>The <strong>safe characters</strong> that never need encoding are: uppercase and lowercase letters (A-Z, a-z), digits (0-9), and four special characters: <code>-</code>, <code>_</code>, <code>.</code>, <code>~</code>. Everything else must be encoded when it appears in a URL component where it would otherwise have special meaning.</p>
-<h2>Complete URL Encoded Characters Reference</h2>
+<h2>What Characters Need URL Encoding?</h2>
 <ul>
 <li>Space → <code>%20</code> (or <code>+</code> in form data / query strings)</li>
 <li>! → <code>%21</code></li>
@@ -198,7 +198,7 @@ export const ARTICLES: BlogArticle[] = [
 <li>@ → <code>%40</code> (user info separator)</li>
 <li>[ and ] → <code>%5B</code> and <code>%5D</code></li>
 </ul>
-<h2>Spaces in URLs: %20 vs + (Plus Sign)</h2>
+<h2>Should You Use %20 or + for Spaces in URLs?</h2>
 <p>Spaces are the most commonly encoded character, and there are two conventions:</p>
 <ul>
 <li><code>%20</code> — the standard percent encoding for spaces, used in the path portion of URLs and in general URI encoding.</li>
@@ -209,7 +209,7 @@ export const ARTICLES: BlogArticle[] = [
 <p>Modern web browsers automatically encode most unsafe characters when you type or paste a URL into the address bar. If you type <code>example.com/my file.html</code>, the browser silently converts it to <code>example.com/my%20file.html</code> before sending the request.</p>
 <p>HTML forms encode their data using <code>application/x-www-form-urlencoded</code> before submission — this happens automatically when the form method is GET or POST without a specified <code>enctype</code>.</p>
 <p>However, when you construct URLs <strong>programmatically</strong> in code, encoding is your responsibility. The browser and forms handle it for user-facing input; your code must handle it for API calls, redirects, and dynamically generated links.</p>
-<h2>URL Encoding in Different Programming Languages</h2>
+<h2>How Do You URL Encode in JavaScript, Python, and Other Languages?</h2>
 <ul>
 <li><strong>JavaScript:</strong> <code>encodeURIComponent(value)</code> encodes a single query parameter value. <code>encodeURI(url)</code> encodes a full URL but preserves structural characters like <code>/</code>, <code>?</code>, and <code>&</code>. Use <code>encodeURIComponent</code> for values; use <code>encodeURI</code> for complete URLs.</li>
 <li><strong>Python:</strong> <code>urllib.parse.quote(string)</code> for path components, <code>urllib.parse.urlencode(params)</code> for query parameters as a dictionary.</li>
@@ -217,7 +217,7 @@ export const ARTICLES: BlogArticle[] = [
 <li><strong>PHP:</strong> <code>urlencode()</code> for query strings (uses <code>+</code> for spaces), <code>rawurlencode()</code> for path segments (uses <code>%20</code>).</li>
 <li><strong>Go:</strong> <code>url.QueryEscape(string)</code> for query parameters, <code>url.PathEscape(string)</code> for path segments.</li>
 </ul>
-<h2>Why URL Encoding Matters for Security</h2>
+<h2>Why Does URL Encoding Matter for Security?</h2>
 <p>Failing to encode user-provided values when constructing URLs can cause <strong>broken requests</strong> and <strong>security vulnerabilities</strong>:</p>
 <ul>
 <li><strong>Parameter injection:</strong> If a user enters <code>name=Alice&admin=true</code> as a single form value and you don't encode it, the unescaped <code>&</code> creates a second parameter that the server processes as if the user is an admin.</li>
@@ -225,7 +225,7 @@ export const ARTICLES: BlogArticle[] = [
 <li><strong>Open redirect:</strong> Unvalidated and unencoded redirect URLs can send users to malicious sites.</li>
 </ul>
 <p>Always encode user-provided data before inserting it into any part of a URL. This is a fundamental rule of secure web development.</p>
-<h2>How to Decode URL-Encoded Strings</h2>
+<h2>How Do You Decode a URL-Encoded String?</h2>
 <p>URL decoding (also called percent decoding) reverses the process — converting <code>%XX</code> sequences back to their original characters. Use <code>decodeURIComponent()</code> in JavaScript, <code>urllib.parse.unquote()</code> in Python, or equivalent functions in your language. Always decode on the receiving end before processing or displaying user input. Double-encoding (encoding an already-encoded string) is a common bug that produces <code>%2520</code> instead of <code>%20</code> — if you see extra percent signs, check whether you're encoding twice.</p>`,
   },
   {
@@ -344,7 +344,7 @@ export const ARTICLES: BlogArticle[] = [
     readingTime: 6,
     toolSlug: "css-box-shadow-generator",
     content: `<p>The CSS <code>box-shadow</code> property is one of the most versatile tools for adding depth and visual hierarchy to a web interface. A well-crafted shadow can make a card feel elevated, a button feel pressable, or a modal feel like it's floating above the page.</p>
-<h2>The Syntax</h2>
+<h2>What Is the CSS Box-Shadow Syntax?</h2>
 <p><code>box-shadow: offset-x offset-y blur-radius spread-radius color;</code></p>
 <ul>
 <li><strong>offset-x</strong> — horizontal distance. Positive moves the shadow right, negative moves it left.</li>
@@ -353,25 +353,25 @@ export const ARTICLES: BlogArticle[] = [
 <li><strong>spread-radius</strong> — expands or shrinks the shadow. Positive grows it beyond the element, negative shrinks it.</li>
 <li><strong>color</strong> — any valid CSS color value.</li>
 </ul>
-<h2>Inset Shadows</h2>
+<h2>How Do Inset Shadows Work?</h2>
 <p>Adding the <code>inset</code> keyword before the values draws the shadow inside the element rather than outside. This is useful for pressed-button states, inner glows, and recessed UI elements: <code>box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);</code></p>
-<h2>Multiple Shadows</h2>
+<h2>How Do You Layer Multiple Box Shadows?</h2>
 <p>You can layer multiple shadows by separating them with commas. This is key to achieving natural-looking depth, since real objects cast multiple overlapping shadows of different intensities:</p>
 <p><code>box-shadow: 0 1px 2px rgba(0,0,0,0.1), 0 4px 12px rgba(0,0,0,0.15);</code></p>
-<h2>Using Transparency for Natural Shadows</h2>
+<h2>Why Should You Use Transparent Colors for Shadows?</h2>
 <p>Hard-coded dark greys (<code>#333</code>) look unnatural on coloured backgrounds. Use <code>rgba(0, 0, 0, 0.15)</code> or <code>hsla(0, 0%, 0%, 0.15)</code> for shadows that blend naturally with any background colour. Lower opacity (0.05–0.2) for subtle UI shadows; higher opacity (0.3–0.5) for dramatic floating effects.</p>
-<h2>Common Shadow Patterns</h2>
+<h2>What Are the Most Common Box Shadow Patterns?</h2>
 <ul>
 <li><strong>Subtle card</strong>: <code>0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.08)</code></li>
 <li><strong>Floating button</strong>: <code>0 4px 6px rgba(0,0,0,0.1), 0 8px 24px rgba(0,0,0,0.15)</code></li>
 <li><strong>Modal overlay</strong>: <code>0 20px 60px rgba(0,0,0,0.3)</code></li>
 <li><strong>Neumorphism</strong>: two shadows — one light (top-left), one dark (bottom-right) — create an extruded plastic effect.</li>
 </ul>
-<h2>Dark Mode Considerations</h2>
+<h2>How Should Shadows Work in Dark Mode?</h2>
 <p>On dark backgrounds, dark shadows are invisible. In dark mode, shadows should be darker and more opaque, or replaced with subtle light-coloured glows. Some design systems use a slight elevation in background colour instead of shadows for dark mode — a card might be <code>bg-surface</code> (#1e1e1e) on a <code>bg-secondary</code> (#141414) base, with only a faint border rather than a shadow.</p>
-<h2>Performance</h2>
+<h2>Does Box Shadow Affect Performance?</h2>
 <p>Box shadows are rendered on the compositor thread and do not trigger layout or paint on change — making them one of the cheaper visual effects to animate. They are far less expensive than <code>filter: drop-shadow()</code> for rectangular elements. For complex shapes or images, <code>filter: drop-shadow()</code> is needed, but at a higher performance cost.</p>
-<h2>Box Shadow vs Drop Shadow vs Outline</h2>
+<h2>What Is the Difference Between Box Shadow, Drop Shadow, and Outline?</h2>
 <p>CSS offers three ways to create shadow or border effects around elements, each with different behaviour:</p>
 <ul>
 <li><strong>box-shadow:</strong> Renders a rectangular shadow following the element's box model (including border-radius). Supports inset, multiple layers, and spread. Does NOT follow the shape of transparent areas in images.</li>
@@ -379,7 +379,7 @@ export const ARTICLES: BlogArticle[] = [
 <li><strong>outline:</strong> Renders a solid border outside the element that does not affect layout. Cannot have rounded corners in older browsers (modern browsers respect border-radius). No blur, no spread, no inset. Primarily used for focus indicators, not decorative shadows.</li>
 </ul>
 <p>Use <code>box-shadow</code> for cards, buttons, and rectangular UI elements. Use <code>drop-shadow()</code> for images with transparency or SVG icons. Use <code>outline</code> for accessibility focus rings.</p>
-<h2>Animating Box Shadows</h2>
+<h2>How Do You Animate Box Shadows Smoothly?</h2>
 <p>Box shadows can be animated with CSS transitions and keyframes, but large or complex shadows can cause performance issues on lower-end devices. Two techniques for smooth shadow animation:</p>
 <p><strong>Direct transition:</strong> <code>transition: box-shadow 0.2s ease;</code> then change the shadow on hover. This works well for simple shadows but can cause frame drops with multiple layered shadows.</p>
 <p><strong>Pseudo-element technique (recommended):</strong> Place the shadow on a <code>::after</code> pseudo-element positioned behind the element, then animate the pseudo-element's opacity instead of the shadow values. This is significantly smoother because opacity changes are handled by the GPU compositor — the shadow itself never changes, only its visibility.</p>
@@ -700,7 +700,7 @@ export const ARTICLES: BlogArticle[] = [
     readingTime: 6,
     toolSlug: "sitemap-generator",
     content: `<p>An <strong>XML sitemap</strong> is a file that lists the URLs of your website and provides metadata about each page — when it was last updated, how often it changes, and its relative importance. Search engines like Google and Bing use sitemaps as a roadmap to discover and crawl your content more efficiently. While Google can find most pages by following links, a sitemap is especially valuable for large sites, new sites with few inbound links, and sites with pages that are not well interlinked.</p>
-<h2>The Basic Structure</h2>
+<h2>What Is the Structure of an XML Sitemap?</h2>
 <p>An XML sitemap uses a straightforward format. The root element is <code>&lt;urlset&gt;</code>, and each URL is wrapped in a <code>&lt;url&gt;</code> element containing:</p>
 <ul>
 <li><code>&lt;loc&gt;</code> — the full URL (required)</li>
@@ -709,9 +709,9 @@ export const ARTICLES: BlogArticle[] = [
 <li><code>&lt;priority&gt;</code> — relative importance from 0.0 to 1.0 (default 0.5)</li>
 </ul>
 <p>Note that <code>changefreq</code> and <code>priority</code> are hints, not commands — Google has stated it largely ignores them. The most useful fields are <code>loc</code> and <code>lastmod</code>.</p>
-<h2>What to Include</h2>
+<h2>What Pages Should You Include in a Sitemap?</h2>
 <p>Include every <strong>canonical, indexable, publicly accessible</strong> page you want to appear in search results. This means your homepage, category pages, product or article pages, and any other important content. Only include URLs that return a 200 status code and do not have a <code>noindex</code> directive.</p>
-<h2>What NOT to Include</h2>
+<h2>What Should You Exclude from a Sitemap?</h2>
 <ul>
 <li>Pages blocked by <code>robots.txt</code> — crawlers may ignore sitemap entries for blocked URLs</li>
 <li>Pages with <code>noindex</code> meta tags — do not tell Google to index them via sitemap while telling it not to via the page</li>
@@ -719,11 +719,11 @@ export const ARTICLES: BlogArticle[] = [
 <li>Duplicate content pages — only include the canonical version</li>
 <li>Paginated pages beyond page 1 or 2, unless each has substantial unique content</li>
 </ul>
-<h2>Size Limits and Sitemap Index Files</h2>
+<h2>What Are the Size Limits for XML Sitemaps?</h2>
 <p>A single sitemap file is limited to <strong>50,000 URLs</strong> and a maximum uncompressed size of <strong>50 MB</strong>. Large sites that exceed these limits use a <strong>sitemap index file</strong> — an XML file that lists multiple individual sitemap files, each within the limits. The sitemap index uses <code>&lt;sitemapindex&gt;</code> as the root element and <code>&lt;sitemap&gt;</code> entries pointing to each child sitemap.</p>
-<h2>Submitting and Testing Your Sitemap</h2>
+<h2>How Do You Submit a Sitemap to Google?</h2>
 <p>The most effective way to submit your sitemap is via <strong>Google Search Console</strong>: navigate to Sitemaps, enter the path (e.g. <code>/sitemap.xml</code>), and click Submit. You can also reference your sitemap in <code>robots.txt</code> with the line <code>Sitemap: https://example.com/sitemap.xml</code> — crawlers will find it automatically. Search Console's URL Inspection tool lets you test individual URLs to check whether they are indexed and whether the sitemap is the discovery source. Re-submit your sitemap whenever you publish significant new content or restructure your site.</p>
-<h2>Common XML Sitemap Mistakes to Avoid</h2>
+<h2>What Are the Most Common Sitemap Mistakes?</h2>
 <ul>
 <li><strong>Including noindex pages:</strong> If a page has a <code>noindex</code> meta tag but appears in your sitemap, you're sending Google contradictory signals. Only include pages you want indexed.</li>
 <li><strong>Stale lastmod dates:</strong> Setting <code>lastmod</code> to the current date on every build (instead of the actual last-modified date) teaches Google to ignore the field entirely. Use real modification dates.</li>
@@ -741,7 +741,7 @@ export const ARTICLES: BlogArticle[] = [
 <li><strong>Sites that change frequently</strong> — news sites, e-commerce stores with frequent product additions, or blogs with a high publishing cadence benefit from <code>lastmod</code> dates that help crawlers prioritize fresh content.</li>
 </ul>
 <p>Small, well-linked sites (under 50 pages) with strong internal linking may not strictly need a sitemap — but even they benefit from having one as a discovery safety net.</p>
-<h2>Sitemap Best Practices for SEO</h2>
+<h2>What Are the Best Practices for XML Sitemaps?</h2>
 <ul>
 <li><strong>Keep it updated automatically.</strong> Generate your sitemap dynamically from your CMS or framework (e.g., Next.js, WordPress, Shopify) rather than maintaining it by hand.</li>
 <li><strong>Use accurate lastmod dates.</strong> Google uses lastmod to decide whether to re-crawl a page. Accurate dates improve crawl efficiency.</li>
@@ -835,13 +835,13 @@ greet(42); // Error: Argument of type 'number' is not assignable to parameter of
     readingTime: 4,
     toolSlug: "python-compiler",
     content: `<p>Several options exist for running Python code without going through a local installation. The right choice depends on what you are trying to do — a quick logic test, a full data analysis notebook, or a persistent development environment.</p>
-<h2>Option 1: A Browser-Based Python Compiler</h2>
+<h2>How Do Browser-Based Python Compilers Work?</h2>
 <p>The fastest option for quick experiments is a browser-based compiler. Open the page, type your code, click Run. No account required, no package downloads. The ToolMonk Python Compiler runs Python 3 in an isolated sandbox. It supports standard input (stdin), so you can test programs that read user input. The limitation is that it runs only the Python standard library — no NumPy, pandas, or third-party packages. For logic, algorithms, string manipulation, and anything in the standard library, it is instant and friction-free.</p>
-<h2>Option 2: Google Colab</h2>
+<h2>How Can You Use Google Colab to Run Python?</h2>
 <p>Google Colaboratory is a hosted Jupyter notebook environment that runs Python in Google's cloud. You sign in with a Google account, open a new notebook, and start writing code in cells. The key advantage is that hundreds of packages — NumPy, pandas, scikit-learn, TensorFlow, Matplotlib — are pre-installed. You do not install or configure anything. Colab is the standard environment for sharing data science work and following ML tutorials. Free tier runs on CPUs; GPU and TPU time requires Colab Pro. Each session resets when the runtime disconnects, so it is not suited for persistent long-running processes.</p>
-<h2>Option 3: GitHub Codespaces / Gitpod</h2>
+<h2>What Are GitHub Codespaces and Gitpod?</h2>
 <p>If you have a GitHub account, you can open any repository in Codespaces — a full VS Code environment running in a Docker container in the cloud. You get a complete Linux development environment: a terminal, a file system, Python, and extension support. This is appropriate when you need a real file system, want to install arbitrary packages with <code>pip</code>, or need to clone and run an existing project. GitHub provides 60 free core-hours per month. Gitpod offers a similar service and works with GitLab and Bitbucket.</p>
-<h2>Option 4: Python in the Browser via WebAssembly (Pyodide)</h2>
+<h2>Can You Run Python Directly in the Browser?</h2>
 <p>Pyodide is a Python runtime compiled to WebAssembly that runs directly in your browser, with no server involved. PyScript is a framework built on top of Pyodide. These are interesting technically — your Python code executes locally in the browser tab. However, they have real limitations: packages with compiled C extensions may not be available, startup time is several seconds, and CPU-heavy code is slower than server-side Python. These are more relevant for embedding Python in web pages than for general coding experiments.</p>
 <h2>Which Option Is Best for You?</h2>
 <p>The right tool depends on what you are trying to accomplish:</p>
@@ -854,7 +854,7 @@ greet(42); // Error: Argument of type 'number' is not assignable to parameter of
 </ul>
 <h2>What About Replit and Other Online IDEs?</h2>
 <p>Services like <strong>Replit</strong>, <strong>Programiz Online Compiler</strong>, and <strong>OnlineGDB</strong> offer similar browser-based Python execution with varying feature sets. Replit provides a persistent file system and package installation, making it closer to a hosted development environment than a simple compiler. Programiz and OnlineGDB focus on quick single-file execution with a clean interface. Most free tiers have limits on execution time, storage, or CPU — sufficient for learning, but not for running production workloads.</p>
-<h2>When You Should Actually Install Python</h2>
+<h2>When Should You Install Python Locally?</h2>
 <p>Browser-based options work well for learning, quick logic tests, and following tutorials. But they are not substitutes for a local installation. You cannot read or write local files reliably, install arbitrary packages with native dependencies, run long-running processes, or build and deploy applications.</p>
 <p>For anything beyond experimentation, install Python locally:</p>
 <ul>
@@ -936,9 +936,9 @@ greet(42); // Error: Argument of type 'number' is not assignable to parameter of
     readingTime: 7,
     toolSlug: "python-compiler",
     content: `<p>A stack trace is the error message your program prints when it crashes unexpectedly. It tells you what went wrong and shows the entire chain of function calls that led there. Most developers learn to scan stack traces by trial and error — this guide explains each section so you can parse them quickly the first time.</p>
-<h2>What a Stack Trace Represents</h2>
+<h2>What Does a Stack Trace Represent?</h2>
 <p>When function A calls function B calls function C, the runtime keeps track of that chain on the <strong>call stack</strong>. If C throws an error, the stack trace shows A → B → C and marks exactly which line in C caused the problem. Reading from the bottom of the trace up usually gets you to the relevant code fastest — the outermost call (your top-level code) is at one end; the crash site is at the other.</p>
-<h2>Python Tracebacks</h2>
+<h2>How Do You Read a Python Traceback?</h2>
 <p>Python calls its stack traces "tracebacks" and prints them from oldest call to newest, with the actual error on the last line:</p>
 <pre style="background:#1a1a1a;padding:16px;border-radius:8px;font-family:monospace;font-size:14px;color:#e4e4e4;overflow:auto">Traceback (most recent call last):
   File "app.py", line 12, in &lt;module&gt;
@@ -956,7 +956,7 @@ ValueError: invalid literal for int() with base 10: 'abc'</pre>
 <li>"Most recent call last" means the crash site is at the <em>bottom</em>. Read upward to trace the cause.</li>
 </ul>
 <p>Python's built-in exception names are descriptive: <code>TypeError</code> (wrong type), <code>AttributeError</code> (attribute doesn't exist on that object), <code>KeyError</code> (key not in dict), <code>IndexError</code> (list index out of range), <code>ValueError</code> (right type, wrong value).</p>
-<h2>Java Stack Traces</h2>
+<h2>How Do You Read a Java Stack Trace?</h2>
 <p>Java prints the exception type and message first, then the call chain from innermost to outermost:</p>
 <pre style="background:#1a1a1a;padding:16px;border-radius:8px;font-family:monospace;font-size:14px;color:#e4e4e4;overflow:auto">Exception in thread "main" java.lang.NullPointerException: Cannot invoke "String.length()" because "str" is null
     at com.example.StringUtil.process(StringUtil.java:14)
@@ -969,7 +969,7 @@ ValueError: invalid literal for int() with base 10: 'abc'</pre>
 </ul>
 <p>Java exception names communicate the cause directly: <code>NullPointerException</code> means a method was called on a null reference. <code>ArrayIndexOutOfBoundsException</code> means you accessed an index beyond the array's length. <code>ClassCastException</code> means you tried to cast an object to a type it is not. <code>StackOverflowError</code> means infinite recursion exhausted the call stack.</p>
 <p>Watch for <strong>"Caused by:"</strong> chains at the bottom of Java traces. When one exception wraps another, Java prints both. The innermost "Caused by:" is typically the root cause — work backwards from there.</p>
-<h2>JavaScript Stack Traces</h2>
+<h2>How Do You Read a JavaScript Stack Trace?</h2>
 <p>JavaScript prints the error message and the call chain from newest to oldest:</p>
 <pre style="background:#1a1a1a;padding:16px;border-radius:8px;font-family:monospace;font-size:14px;color:#e4e4e4;overflow:auto">TypeError: Cannot read properties of undefined (reading 'name')
     at getUser (app.js:15:22)
@@ -982,13 +982,13 @@ ValueError: invalid literal for int() with base 10: 'abc'</pre>
 <li>The <strong>top</strong> <code>at</code> line is the crash site.</li>
 <li>In browser devtools, stack trace lines are <strong>clickable</strong> — clicking any <code>at</code> line jumps directly to that file and line in the Sources panel.</li>
 </ul>
-<h2>Common Pitfalls</h2>
+<h2>What Are Common Stack Trace Pitfalls?</h2>
 <ul>
 <li><strong>Minified production code</strong>: Browser stack traces in production often point into a minified bundle with single-character variable names. Source maps link those positions back to your original source. Make sure your build system generates source maps and your error tracking service uploads them.</li>
 <li><strong>Async stack traces</strong>: Errors thrown inside async callbacks used to produce truncated traces that stopped at the <code>await</code> boundary. Modern Node.js (12+) and current browsers maintain async stack traces across awaits — but older environments or obscure runtimes may still truncate them.</li>
 <li><strong>The error you see is not always the one that matters</strong>: In all three languages, an error caught and rethrown elsewhere will show you the rethrow site, not the original failure. Look for "caused by" chains in Java, and check that your error handlers preserve original error context rather than discarding it.</li>
 </ul>
-<h2>A Step-by-Step Debugging Workflow Using Stack Traces</h2>
+<h2>How Do You Debug Using a Stack Trace?</h2>
 <p>When you encounter a stack trace, follow this systematic approach instead of guessing:</p>
 <ol>
 <li><strong>Read the error message first.</strong> The exception type and description tell you what went wrong. <code>NullPointerException: Cannot invoke "String.length()"</code> immediately tells you a null value was used where a string was expected.</li>
@@ -997,7 +997,7 @@ ValueError: invalid literal for int() with base 10: 'abc'</pre>
 <li><strong>Trace the data origin.</strong> Walk up the call stack — where did the bad value come from? Often the crash site is not the bug; the bug is in the caller that passed the wrong data.</li>
 <li><strong>Fix and verify.</strong> Fix the root cause (not just the symptom), run the test or scenario that triggered the error, and confirm the stack trace no longer appears.</li>
 </ol>
-<h2>Using Error Tracking Tools in Production</h2>
+<h2>What Error Tracking Tools Should You Use in Production?</h2>
 <p>In production, stack traces are captured by error tracking services like <strong>Sentry</strong>, <strong>Datadog</strong>, <strong>Bugsnag</strong>, or <strong>Rollbar</strong>. These tools group identical stack traces together, show how often each error occurs, which users are affected, and what changed in the deployment that introduced the error. They also handle <strong>source map processing</strong> — converting minified JavaScript stack traces back to readable source code automatically.</p>
 <p>Setting up error tracking for a production application is one of the highest-return investments you can make as a developer. Without it, errors happen silently and you only learn about them when users complain — or leave.</p>`,
   },
