@@ -54,6 +54,12 @@ const sections: ToolSectionItem[] = [
     title: "Tips for Staying Hydrated",
     content: `<p>Practical strategies to meet your daily water intake:</p><ul><li><strong>Start your day with water</strong> — drink a glass first thing in the morning to replace fluid lost overnight.</li><li><strong>Carry a reusable bottle</strong> — having water visible and accessible makes it far easier to drink consistently.</li><li><strong>Drink before meals</strong> — a glass of water before each meal adds up quickly and may help with portion control.</li><li><strong>Monitor urine colour</strong> — pale straw yellow is well-hydrated; dark yellow means you need more water.</li><li><strong>Eat water-rich foods</strong> — cucumbers, watermelon, oranges, and lettuce all contribute to your daily fluid intake.</li></ul>`,
   },
+
+  {
+    title: "Important Health Disclaimer",
+    content:
+      "<p>This calculator is for <strong>informational and educational purposes only</strong> and does not constitute medical advice. Results are based on general formulas and may not account for individual health conditions, medications, or other factors. Always consult a qualified healthcare professional before making decisions based on these calculations. Do not use this tool as a substitute for professional medical diagnosis, advice, or treatment.</p>",
+  }
 ];
 
 export default function WaterIntakeCalculatorPage() {

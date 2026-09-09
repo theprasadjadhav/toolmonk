@@ -79,6 +79,12 @@ const sections: ToolSectionItem[] = [
 <li><strong>Refinancing analysis</strong> — see how a lower interest rate or shorter tenure affects your monthly outgo</li>
 </ul>`,
   },
+
+  {
+    title: "Important Financial Disclaimer",
+    content:
+      "<p>This calculator is for <strong>informational and educational purposes only</strong> and does not constitute financial advice. Results are estimates based on the inputs provided and standard formulas — actual amounts may vary based on lender terms, tax regulations, fees, and market conditions. Always consult a qualified financial advisor or accountant before making financial decisions based on these calculations.</p>",
+  }
 ];
 
 export default function EmiCalculatorPage() {

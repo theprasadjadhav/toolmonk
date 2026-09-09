@@ -54,6 +54,12 @@ const sections: ToolSectionItem[] = [
     title: "What to Expect Around Your Due Date",
     content: `<p>A full-term pregnancy is considered <strong>39–40 weeks</strong>. Births that occur between 37 and 42 weeks are considered within the normal range. Key points:</p><ul><li>Fewer than 5% of babies arrive on their exact due date.</li><li>Births before 37 weeks are considered <strong>premature</strong>; after 42 weeks is <strong>post-term</strong>.</li><li>Your healthcare provider will monitor you closely in the weeks around your due date and may recommend induction if you go significantly overdue.</li></ul><p>Always rely on your midwife or obstetrician for personalised guidance.</p>`,
   },
+
+  {
+    title: "Important Health Disclaimer",
+    content:
+      "<p>This calculator is for <strong>informational and educational purposes only</strong> and does not constitute medical advice. Results are based on general formulas and may not account for individual health conditions, medications, or other factors. Always consult a qualified healthcare professional before making decisions based on these calculations. Do not use this tool as a substitute for professional medical diagnosis, advice, or treatment.</p>",
+  }
 ];
 
 export default function PregnancyDueDateCalculatorPage() {

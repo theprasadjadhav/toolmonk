@@ -54,6 +54,12 @@ const sections: ToolSectionItem[] = [
     title: "Limitations of BMI",
     content: `<p>While widely used, BMI has several important limitations to be aware of:</p><ul><li><strong>Muscle vs. fat</strong> — athletes with high muscle mass may have an elevated BMI despite low body fat.</li><li><strong>Age</strong> — older adults tend to have more fat and less muscle at the same BMI as younger adults.</li><li><strong>Ethnicity</strong> — some health organisations recommend lower BMI thresholds for certain ethnic groups due to differing risk profiles.</li><li><strong>Pregnancy</strong> — BMI is not a useful measure during pregnancy.</li></ul><p>For a more complete picture of body composition, tools like waist circumference measurement or body fat percentage can provide additional information.</p>`,
   },
+
+  {
+    title: "Important Health Disclaimer",
+    content:
+      "<p>This calculator is for <strong>informational and educational purposes only</strong> and does not constitute medical advice. Results are based on general formulas and may not account for individual health conditions, medications, or other factors. Always consult a qualified healthcare professional before making decisions based on these calculations. Do not use this tool as a substitute for professional medical diagnosis, advice, or treatment.</p>",
+  }
 ];
 
 export default function BmiCalculatorPage() {

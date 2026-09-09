@@ -50,6 +50,12 @@ const sections: ToolSectionItem[] = [
     title: "Understanding Your Results",
     content: `<p>Your body fat percentage is categorised as follows:</p><ul><li><strong>Essential fat</strong> — the minimum level needed for survival. Below 6% for men, below 14% for women.</li><li><strong>Athletic</strong> — typical of competitive athletes with rigorous training.</li><li><strong>Fitness</strong> — lean and active; associated with good cardiovascular health.</li><li><strong>Average</strong> — normal range for most healthy adults.</li><li><strong>Obese</strong> — excess fat associated with elevated health risks.</li></ul><p>If weight is provided, the calculator also shows your <strong>fat mass</strong> (kilograms of fat) and <strong>lean mass</strong> (everything else), which is useful for tracking body composition changes over time.</p>`,
   },
+
+  {
+    title: "Important Health Disclaimer",
+    content:
+      "<p>This calculator is for <strong>informational and educational purposes only</strong> and does not constitute medical advice. Results are based on general formulas and may not account for individual health conditions, medications, or other factors. Always consult a qualified healthcare professional before making decisions based on these calculations. Do not use this tool as a substitute for professional medical diagnosis, advice, or treatment.</p>",
+  }
 ];
 
 export default function BodyFatCalculatorPage() {

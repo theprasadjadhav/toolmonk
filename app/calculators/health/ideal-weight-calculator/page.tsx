@@ -54,6 +54,12 @@ const sections: ToolSectionItem[] = [
     title: "Understanding Your Results",
     content: `<p>Your results show both the individual formula estimates and their average. Key things to remember:</p><ul><li>Treat the range across formulas as a <strong>healthy weight window</strong>, not a fixed target.</li><li>These formulas do not account for <strong>body composition</strong> — someone with significant muscle mass may be healthy at a weight above the formula range.</li><li>IBW is most useful as a <strong>directional guide</strong>. Your actual ideal weight depends on your genetics, lifestyle, and individual health goals.</li></ul>`,
   },
+
+  {
+    title: "Important Health Disclaimer",
+    content:
+      "<p>This calculator is for <strong>informational and educational purposes only</strong> and does not constitute medical advice. Results are based on general formulas and may not account for individual health conditions, medications, or other factors. Always consult a qualified healthcare professional before making decisions based on these calculations. Do not use this tool as a substitute for professional medical diagnosis, advice, or treatment.</p>",
+  }
 ];
 
 export default function IdealWeightCalculatorPage() {

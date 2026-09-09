@@ -54,6 +54,12 @@ const sections: ToolSectionItem[] = [
     title: "Tips for Best Results",
     content: `<p>To get the most reliable guidance from your calorie calculation:</p><ul><li><strong>Weigh yourself consistently</strong> — same time of day (morning, after using the bathroom) and same day of the week.</li><li><strong>Track what you eat</strong> — even for a few weeks. Most people are surprised by how many calories common foods contain.</li><li><strong>Adjust gradually</strong> — if your weight is not changing as expected, modify by 100–200 calories at a time rather than making large jumps.</li><li><strong>Account for non-exercise activity</strong> — standing, walking, and fidgeting all burn calories beyond formal exercise.</li></ul>`,
   },
+
+  {
+    title: "Important Health Disclaimer",
+    content:
+      "<p>This calculator is for <strong>informational and educational purposes only</strong> and does not constitute medical advice. Results are based on general formulas and may not account for individual health conditions, medications, or other factors. Always consult a qualified healthcare professional before making decisions based on these calculations. Do not use this tool as a substitute for professional medical diagnosis, advice, or treatment.</p>",
+  }
 ];
 
 export default function CalorieCalculatorPage() {
