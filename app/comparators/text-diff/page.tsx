@@ -3,6 +3,7 @@ import { generateToolMetadata } from "@/lib/seo/metadata";
 import { ToolContainer } from "@/components/tool/ToolContainer";
 import { TextDiff } from "@/components/tools/comparators/TextDiff";
 import { notFound } from "next/navigation";
+import type { ToolSectionItem } from "@/lib/tools/types";
 
 const tool = TOOLS.find((t) => t.path === "/comparators/text-diff")!;
 
@@ -38,10 +39,21 @@ const faqs = [
   },
 ];
 
+const sections: ToolSectionItem[] = [
+  {
+    title: "When Should You Use a Text Diff Tool?",
+    content: "<p>A text diff tool compares two blocks of plain text and highlights every addition, deletion, and modification between them. It is essential whenever you need to verify what changed between two versions of a document, configuration file, or code snippet without reading both versions line by line.</p><p>Common scenarios include: reviewing edits to a document before accepting them, comparing a backup copy against the current version to find accidental changes, verifying that a find-and-replace operation only affected the intended lines, and checking whether two supposedly identical files are truly the same or have subtle differences in whitespace, line endings, or encoding.</p>",
+  },
+  {
+    title: "How Does Line-by-Line Diffing Work?",
+    content: "<p>The diff algorithm compares both texts line by line using a technique called the <strong>longest common subsequence (LCS)</strong>. It finds the largest set of lines that appear in both versions in the same order, then marks everything else as either added (present only in the new version) or removed (present only in the old version).</p><p>Lines that exist in both versions but with modifications are shown as a removal of the old line and an addition of the new line at the same position. This is why a single-character change in a long line results in the entire line being highlighted — the diff operates at the line level, not the character level. Some advanced diff tools offer <strong>inline character-level highlighting</strong> that shows exactly which characters within a line were changed.</p>",
+  },
+];
+
 export default function TextDiffPage() {
   if (!tool) notFound();
   return (
-    <ToolContainer tool={tool} howToSteps={howToSteps} faqs={faqs}>
+    <ToolContainer tool={tool} howToSteps={howToSteps} faqs={faqs} sections={sections}>
       <TextDiff />
     </ToolContainer>
   );

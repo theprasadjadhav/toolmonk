@@ -3,6 +3,7 @@ import { generateToolMetadata } from "@/lib/seo/metadata";
 import { ToolContainer } from "@/components/tool/ToolContainer";
 import { SyntaxDiff } from "@/components/tools/comparators/SyntaxDiff";
 import { notFound } from "next/navigation";
+import type { ToolSectionItem } from "@/lib/tools/types";
 
 const tool = TOOLS.find((t) => t.path === "/comparators/sql-diff")!;
 
@@ -30,10 +31,21 @@ const faqs = [
   },
 ];
 
+const sections: ToolSectionItem[] = [
+  {
+    title: "When Should You Use a SQL Diff Tool?",
+    content: "<p>A SQL diff tool compares two versions of SQL queries, schema definitions, or migration scripts with syntax highlighting for keywords, table names, column names, and clauses. SQL changes can directly affect data integrity and performance — a diff tool ensures you review every modification before it runs against a production database.</p><p>Use it when reviewing database migration scripts, comparing stored procedures before and after optimization, checking schema changes (ALTER TABLE, CREATE INDEX), or verifying that a query refactor preserved the correct JOIN conditions and WHERE clauses.</p>",
+  },
+  {
+    title: "SQL-Specific Changes to Watch",
+    content: "<p>SQL diffs require careful attention because changes affect live data:</p><ul><li><strong>JOIN type changes:</strong> <code>INNER JOIN</code> to <code>LEFT JOIN</code> changes which rows are returned — this can silently produce different result sets.</li><li><strong>WHERE clause modifications:</strong> Changing a filter condition can dramatically increase or decrease the rows affected by an UPDATE or DELETE.</li><li><strong>Index changes:</strong> Adding or dropping an index does not change query results but can change performance by orders of magnitude.</li><li><strong>Column type changes:</strong> <code>ALTER COLUMN</code> can cause data truncation or conversion errors on existing data.</li></ul><p>Always review SQL diffs in the context of the data they will affect, not just the syntax.</p>",
+  },
+];
+
 export default function SqlDiffPage() {
   if (!tool) notFound();
   return (
-    <ToolContainer tool={tool} howToSteps={howToSteps} faqs={faqs}>
+    <ToolContainer tool={tool} howToSteps={howToSteps} faqs={faqs} sections={sections}>
       <SyntaxDiff language="sql" uploadAccept=".sql" placeholder="paste SQL into both panels to compare" />
     </ToolContainer>
   );

@@ -3,6 +3,7 @@ import { generateToolMetadata } from "@/lib/seo/metadata";
 import { ToolContainer } from "@/components/tool/ToolContainer";
 import { SyntaxDiff } from "@/components/tools/comparators/SyntaxDiff";
 import { notFound } from "next/navigation";
+import type { ToolSectionItem } from "@/lib/tools/types";
 
 const tool = TOOLS.find((t) => t.path === "/comparators/html-diff")!;
 
@@ -30,10 +31,21 @@ const faqs = [
   },
 ];
 
+const sections: ToolSectionItem[] = [
+  {
+    title: "When Should You Use an HTML Diff Tool?",
+    content: "<p>An HTML diff tool compares two versions of HTML markup with syntax highlighting for tags, attributes, and content. It is particularly useful when reviewing template changes in a CMS, comparing the output of a static site generator before and after a configuration change, or verifying that an HTML minifier preserved all elements and attributes.</p><p>Because HTML is deeply nested, even small structural changes (an added wrapper <code>div</code>, a changed class name) can affect layout and styling. A diff tool shows exactly which tags and attributes were added, removed, or modified.</p>",
+  },
+  {
+    title: "HTML Diff Challenges",
+    content: "<p>HTML diffs can be noisy because of formatting and whitespace:</p><ul><li><strong>Indentation changes</strong> — reformatting nested HTML touches every line without changing semantics.</li><li><strong>Attribute order</strong> — <code>&lt;div class=\"x\" id=\"y\"&gt;</code> vs <code>&lt;div id=\"y\" class=\"x\"&gt;</code> is identical to the browser but different in the diff.</li><li><strong>Self-closing tags</strong> — <code>&lt;img /&gt;</code> vs <code>&lt;img&gt;</code> is equivalent in HTML5 but shows as a change.</li></ul><p>When reviewing HTML diffs, focus on <strong>structural changes</strong> (new elements, removed elements, changed attributes) and ignore formatting noise.</p>",
+  },
+];
+
 export default function HtmlDiffPage() {
   if (!tool) notFound();
   return (
-    <ToolContainer tool={tool} howToSteps={howToSteps} faqs={faqs}>
+    <ToolContainer tool={tool} howToSteps={howToSteps} faqs={faqs} sections={sections}>
       <SyntaxDiff language="html" uploadAccept=".html,.htm" placeholder="paste HTML into both panels to compare" />
     </ToolContainer>
   );

@@ -3,6 +3,7 @@ import { generateToolMetadata } from "@/lib/seo/metadata";
 import { ToolContainer } from "@/components/tool/ToolContainer";
 import { SyntaxDiff } from "@/components/tools/comparators/SyntaxDiff";
 import { notFound } from "next/navigation";
+import type { ToolSectionItem } from "@/lib/tools/types";
 
 const tool = TOOLS.find((t) => t.path === "/comparators/python-diff")!;
 
@@ -30,10 +31,21 @@ const faqs = [
   },
 ];
 
+const sections: ToolSectionItem[] = [
+  {
+    title: "When Should You Use a Python Diff Tool?",
+    content: "<p>A Python diff tool compares two versions of Python source code with syntax highlighting that distinguishes keywords, strings, comments, decorators, and indentation — all of which carry semantic meaning in Python.</p><p>Python's significant whitespace makes diff tools especially valuable: a change from spaces to tabs, or a shift in indentation level, can alter the meaning of the code without any visible change in a plain text view. A syntax-highlighted diff makes these changes immediately obvious. Use it when reviewing code changes, comparing two versions of a script, or verifying that a formatter like Black or autopep8 only changed style without altering logic.</p>",
+  },
+  {
+    title: "Python-Specific Diff Considerations",
+    content: "<p>Python code has unique characteristics that affect how diffs are interpreted:</p><ul><li><strong>Indentation changes are logic changes.</strong> Moving a line one level deeper puts it inside a different block — this is not just formatting.</li><li><strong>String quote style:</strong> Changing from single quotes to double quotes (or vice versa) is a style change that tools like Black may apply automatically.</li><li><strong>F-string conversions:</strong> <code>\"Hello \" + name</code> to <code>f\"Hello {name}\"</code> — functionally equivalent but visually different.</li><li><strong>Type hint additions:</strong> Adding <code>def func(x: int) -> str:</code> annotations does not change runtime behavior but affects static analysis.</li></ul>",
+  },
+];
+
 export default function PythonDiffPage() {
   if (!tool) notFound();
   return (
-    <ToolContainer tool={tool} howToSteps={howToSteps} faqs={faqs}>
+    <ToolContainer tool={tool} howToSteps={howToSteps} faqs={faqs} sections={sections}>
       <SyntaxDiff language="python" uploadAccept=".py" placeholder="paste Python into both panels to compare" />
     </ToolContainer>
   );
