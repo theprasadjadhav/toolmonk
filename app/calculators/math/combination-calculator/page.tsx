@@ -72,6 +72,31 @@ const sections: ToolSectionItem[] = [
 <p>If you need to account for <strong>order</strong> (for example, assigning first, second, and third place from a group), use the <strong>Permutation Calculator</strong> instead.</p>
 <p>When the result is very large, consider expressing it in <strong>scientific notation</strong> for easier comparison. The step-by-step breakdown beneath the result shows each factorial value so you can verify every stage of the calculation.</p>`,
   },
+  {
+    title: "Worked Examples with Step-by-Step Solutions",
+    content: `<p>Working through examples by hand builds intuition for how the combination formula behaves as n and r change.</p>
+<p><strong>Example 1 — Choosing 3 from 8:</strong> You have 8 candidates and need to pick a 3-person committee. C(8, 3) = 8! / (3! × 5!) = (8 × 7 × 6) / (3 × 2 × 1) = 336 / 6 = <strong>56</strong> possible committees.</p>
+<p><strong>Example 2 — Lottery odds:</strong> A lottery requires picking 6 numbers from 49. C(49, 6) = 49! / (6! × 43!) = (49 × 48 × 47 × 46 × 45 × 44) / 720 = <strong>13,983,816</strong>. Your chance of matching all 6 is roughly 1 in 14 million.</p>
+<p><strong>Example 3 — Pizza toppings:</strong> A menu offers 12 toppings and you choose 4. C(12, 4) = (12 × 11 × 10 × 9) / (4 × 3 × 2 × 1) = 11,880 / 24 = <strong>495</strong> unique topping combinations.</p>
+<p><strong>Shortcut tip:</strong> You only need to multiply r consecutive integers starting from n downward, then divide by r!. This avoids computing the full factorials, which grow extremely fast for large n.</p>`,
+  },
+  {
+    title: "Combination vs Permutation — When to Use Which",
+    content: `<p>The distinction between combinations and permutations is one of the most common points of confusion in probability and statistics. The difference reduces to one question: <strong>does the order of selection matter?</strong></p>
+<ul>
+<li><strong>Combination (order does NOT matter):</strong> Choosing 3 students for a group project. The group {Alice, Bob, Carol} is the same no matter the order they were picked. Use C(n, r).</li>
+<li><strong>Permutation (order DOES matter):</strong> Choosing a president, vice-president, and secretary from 10 candidates. The arrangement matters — president Alice and vice-president Bob is different from president Bob and vice-president Alice. Use P(n, r).</li>
+</ul>
+<p>Mathematically, <strong>P(n, r) = C(n, r) × r!</strong>. Permutations are always greater than or equal to combinations for the same n and r because every combination expands into r! ordered arrangements. For example, C(5, 3) = 10 groups while P(5, 3) = 60 sequences — exactly 10 × 3! = 60.</p>
+<p>If you are unsure which to use, ask: "Would rearranging my selection change the outcome?" If yes, use permutations. If no, use combinations.</p>`,
+  },
+  {
+    title: "The Connection to Probability and the Binomial Distribution",
+    content: `<p>Combinations are the backbone of discrete probability. The <strong>probability of an event</strong> is often calculated as the number of favorable outcomes divided by the total number of possible outcomes — and both counts frequently involve combinations.</p>
+<p>For instance, the probability of being dealt a full house in poker (three of one rank plus two of another) uses several combination counts: C(13, 1) × C(4, 3) × C(12, 1) × C(4, 2) = 3,744 favorable hands out of C(52, 5) = 2,598,960 total hands, giving a probability of about <strong>0.144%</strong>.</p>
+<p>The <strong>binomial distribution</strong> — which models the number of successes in a fixed number of independent yes-or-no trials — uses C(n, k) directly in its probability mass function: P(X = k) = C(n, k) × p^k × (1 − p)^(n − k). This appears in quality control, medical trials, A/B testing, and any scenario where you count successes out of a fixed number of attempts.</p>
+<p>Understanding combinations therefore unlocks a broad range of probability calculations in both academic and real-world settings.</p>`,
+  },
 ];
 
 export default function CombinationCalculatorPage() {
