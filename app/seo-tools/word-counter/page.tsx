@@ -61,6 +61,28 @@ const sections: ToolSectionItem[] = [
     title: "Common Use Cases",
     content: `<ul><li><strong>Blog writing:</strong> Check article length against target word counts before publishing.</li><li><strong>Meta descriptions and titles:</strong> Use the character count to ensure meta text fits within display limits.</li><li><strong>Academic writing:</strong> Verify that essays and reports meet minimum or maximum word requirements.</li><li><strong>Social media:</strong> Check character counts for platforms with strict posting limits.</li><li><strong>Content audits:</strong> Identify thin pages on your site that may benefit from expansion.</li></ul>`,
   },
+  {
+    title: "Recommended Word Counts by Content Type",
+    content: `<p>There is no universal ideal length, but industry research and SERP analysis provide useful benchmarks for different content types:</p>
+<ul>
+<li><strong>Meta title:</strong> 50–60 characters (not words). Google truncates titles beyond this in search results.</li>
+<li><strong>Meta description:</strong> 150–160 characters. This is the snippet shown below your title in Google.</li>
+<li><strong>Short blog post or news update:</strong> 500–800 words. Suitable for announcements, quick tips, or narrow topics.</li>
+<li><strong>Standard blog post:</strong> 1,000–1,500 words. Works for how-to guides, listicles, and moderately competitive topics.</li>
+<li><strong>In-depth guide or pillar page:</strong> 2,000–3,500 words. Targets competitive keywords where top-ranking pages are comprehensive.</li>
+<li><strong>Product page:</strong> 300–500 words of unique description. Avoid thin pages that only list specifications.</li>
+<li><strong>Landing page:</strong> 500–1,000 words. Balance persuasion with brevity — enough to answer key questions without overwhelming visitors.</li>
+</ul>
+<p>Always prioritize <strong>content quality over word count</strong>. A concise 800-word article that thoroughly answers the user's question will outperform a padded 2,000-word article that repeats itself.</p>`,
+  },
+  {
+    title: "How to Use Word Count for SEO Content Audits",
+    content: `<p>A content audit identifies pages on your site that may need improvement. Word count is one signal — not the only one — that helps spot thin or underperforming content.</p>
+<p><strong>Step 1:</strong> Export your sitemap or page list and note the word count for each page's main body content (exclude navigation, footers, and boilerplate).</p>
+<p><strong>Step 2:</strong> Compare your word counts to the top 5 ranking pages for the same target keyword. If competitors average 1,500 words and your page has 400, it may lack the depth Google expects.</p>
+<p><strong>Step 3:</strong> Check Search Console for pages with high impressions but low click-through rate. These pages appear in results but don't earn clicks — often because the content doesn't match the depth or format users expect.</p>
+<p><strong>Step 4:</strong> Expand thin pages with additional sections, worked examples, FAQs, or data that genuinely add value. Avoid keyword stuffing or padding with filler — Google's helpful content system penalizes content that exists primarily for search engines rather than users.</p>`,
+  },
 ];
 
 export default function WordCounterPage() {

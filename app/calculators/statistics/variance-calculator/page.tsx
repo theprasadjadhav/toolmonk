@@ -75,6 +75,23 @@ const sections: ToolSectionItem[] = [
 <p>The <strong>standard deviation (σ)</strong> shown directly below is the square root of variance. Because it is in the original units of your data, it is usually easier to communicate and compare. For example, if your dataset contains heights in centimetres, the standard deviation is also in centimetres — while the variance would be in cm².</p>
 <p>If variance is <strong>zero</strong>, all values in your dataset are identical and there is no spread at all.</p>`,
   },
+  {
+    title: "How to Calculate Variance Step by Step",
+    content: `<p>Follow this worked example to calculate variance by hand. Consider the dataset: <strong>4, 8, 6, 5, 3</strong>.</p>
+<ol>
+<li><strong>Find the mean:</strong> (4 + 8 + 6 + 5 + 3) ÷ 5 = 26 ÷ 5 = <strong>5.2</strong></li>
+<li><strong>Subtract the mean from each value and square the result:</strong> (4−5.2)² = 1.44, (8−5.2)² = 7.84, (6−5.2)² = 0.64, (5−5.2)² = 0.04, (3−5.2)² = 4.84</li>
+<li><strong>Sum the squared differences:</strong> 1.44 + 7.84 + 0.64 + 0.04 + 4.84 = <strong>14.80</strong></li>
+<li><strong>Divide by N (population) or N−1 (sample):</strong> Population variance = 14.80 ÷ 5 = <strong>2.96</strong>. Sample variance = 14.80 ÷ 4 = <strong>3.70</strong>.</li>
+</ol>
+<p>The squaring step ensures negative deviations don't cancel out positive ones, and it gives extra weight to values far from the mean — making variance sensitive to outliers.</p>`,
+  },
+  {
+    title: "Variance in Finance: Portfolio Risk Assessment",
+    content: `<p>In finance, variance is the standard measure of <strong>investment risk</strong>. The variance of an asset's returns quantifies how volatile those returns are — higher variance means the investment's value swings more widely over time.</p>
+<p><strong>Portfolio variance</strong> extends this concept to a collection of investments. It depends not only on the variance of each individual asset, but also on the <strong>covariance</strong> (co-movement) between every pair of assets. This is why diversification works: combining assets with low or negative covariance can produce a portfolio with lower overall variance than any single asset alone.</p>
+<p>Financial analysts commonly report the <strong>standard deviation</strong> (the square root of variance) as "volatility" because it is in the same units as the returns (e.g., percentage points). However, variance is the mathematically fundamental quantity in portfolio theory — the Markowitz efficient frontier, the capital asset pricing model (CAPM), and value-at-risk (VaR) calculations all operate on variance and covariance matrices.</p>`,
+  },
 ];
 
 export default function VarianceCalculatorPage() {

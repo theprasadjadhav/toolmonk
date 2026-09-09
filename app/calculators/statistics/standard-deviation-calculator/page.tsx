@@ -80,6 +80,26 @@ const sections: ToolSectionItem[] = [
 <p>For data that is roughly bell-shaped, about <strong>two-thirds of your values</strong> will fall within one standard deviation of the mean, and about <strong>95%</strong> will fall within two standard deviations.</p>
 <p>The <strong>variance (σ²)</strong> shown below is the standard deviation squared. It is used in many statistical formulas but is harder to interpret directly because its units are squared.</p>`,
   },
+  {
+    title: "Population vs Sample Standard Deviation",
+    content: `<p>There are two variants of standard deviation, and choosing the wrong one produces incorrect results:</p>
+<ul>
+<li><strong>Population standard deviation (σ):</strong> Used when your dataset includes <strong>every member</strong> of the group you are studying. The formula divides by N (the total count). Example: final exam scores for every student in a class.</li>
+<li><strong>Sample standard deviation (s):</strong> Used when your dataset is a <strong>subset</strong> of a larger population. The formula divides by N−1 (known as Bessel's correction) to produce an unbiased estimate. Example: survey responses from 200 customers out of 10,000 total.</li>
+</ul>
+<p>Bessel's correction (dividing by N−1 instead of N) compensates for the fact that a sample tends to underestimate the true population spread. For large datasets the difference is negligible, but for small samples (under 30 values) the choice matters significantly.</p>`,
+  },
+  {
+    title: "The 68-95-99.7 Rule (Empirical Rule)",
+    content: `<p>For data that follows a <strong>normal (bell-curve) distribution</strong>, standard deviation has a precise interpretation known as the empirical rule or the 68-95-99.7 rule:</p>
+<ul>
+<li><strong>68%</strong> of values fall within ±1 standard deviation of the mean.</li>
+<li><strong>95%</strong> of values fall within ±2 standard deviations of the mean.</li>
+<li><strong>99.7%</strong> of values fall within ±3 standard deviations of the mean.</li>
+</ul>
+<p>Any value more than 3 standard deviations from the mean is considered an <strong>outlier</strong> — it occurs less than 0.3% of the time in a normal distribution. This rule is the foundation of quality control (Six Sigma), confidence intervals, and many hypothesis tests in statistics.</p>
+<p>For example, if the mean test score is 75 with a standard deviation of 10, you can expect 95% of students scored between 55 and 95 (75 ± 20).</p>`,
+  },
 ];
 
 export default function StandardDeviationCalculatorPage() {

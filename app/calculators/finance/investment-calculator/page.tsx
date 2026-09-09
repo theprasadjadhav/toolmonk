@@ -79,6 +79,27 @@ const sections: ToolSectionItem[] = [
 <li><strong>Use multiple scenarios</strong> — run the calculator at 6%, 8%, and 10% to understand the range of possible outcomes</li>
 </ul>`,
   },
+  {
+    title: "The Rule of 72: Quick Doubling Time Estimate",
+    content: `<p>The <strong>Rule of 72</strong> is a mental shortcut for estimating how long it takes an investment to double at a given annual return rate: simply divide 72 by the rate.</p>
+<ul>
+<li>At <strong>6%</strong> annually: 72 ÷ 6 = <strong>12 years</strong> to double</li>
+<li>At <strong>8%</strong> annually: 72 ÷ 8 = <strong>9 years</strong> to double</li>
+<li>At <strong>10%</strong> annually: 72 ÷ 10 = <strong>7.2 years</strong> to double</li>
+<li>At <strong>12%</strong> annually: 72 ÷ 12 = <strong>6 years</strong> to double</li>
+</ul>
+<p>This rule works because the formula for doubling time is ln(2) ÷ ln(1+r), and 72 is a close integer approximation that makes mental math easy. It is most accurate for rates between 4% and 15%.</p>
+<p>Use this rule to quickly evaluate whether an investment timeline is realistic. If you need ₹20,00,000 and have ₹5,00,000, you need to double twice — at 8%, that takes roughly 18 years.</p>`,
+  },
+  {
+    title: "Lump Sum vs SIP: Choosing the Right Strategy",
+    content: `<p>This calculator models a <strong>one-time lump sum investment</strong>. If you plan to invest a fixed amount every month, use a SIP (Systematic Investment Plan) calculator instead. The two strategies have different risk-return profiles:</p>
+<ul>
+<li><strong>Lump sum</strong> gives your entire amount maximum time in the market. If markets rise over the long term (historically true for diversified equity), lump sum outperforms SIP roughly two-thirds of the time. However, investing everything right before a market decline results in larger short-term losses.</li>
+<li><strong>SIP (rupee-cost averaging)</strong> spreads your investment over time, automatically buying more units when prices are low and fewer when prices are high. It reduces the impact of poor market timing and is easier to sustain psychologically.</li>
+</ul>
+<p>A common compromise: invest a portion as a lump sum and commit the rest as a monthly SIP. This captures some of the early-investment benefit while reducing timing risk.</p>`,
+  },
 
   {
     title: "Important Financial Disclaimer",

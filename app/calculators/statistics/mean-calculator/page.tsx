@@ -70,6 +70,23 @@ const sections: ToolSectionItem[] = [
     content: `<p>The results table shows several statistics at once. The <strong>mean</strong> is highlighted as the primary result. Alongside it you will find the <strong>sum</strong> (total of all values), the <strong>count</strong> (how many values you entered), and the <strong>min</strong> and <strong>max</strong>.</p>
 <p>If the mean is very close to the median, your data is likely <strong>roughly symmetric</strong>. If the mean is noticeably higher or lower than the median, your data is <strong>skewed</strong>, and the median may be a more representative measure of the centre.</p>`,
   },
+  {
+    title: "Mean vs Median vs Mode — Choosing the Right Average",
+    content: `<p>The mean, median, and mode are all measures of central tendency, but they answer different questions and behave differently with skewed data:</p>
+<ul>
+<li><strong>Mean:</strong> The sum divided by the count. Best for symmetric data without extreme outliers. Affected by every value.</li>
+<li><strong>Median:</strong> The middle value when data is sorted. Best for skewed data or data with outliers (e.g., incomes, home prices). Unaffected by extreme values.</li>
+<li><strong>Mode:</strong> The most frequently occurring value. Best for categorical data or identifying the most common outcome.</li>
+</ul>
+<p>For example, in the dataset {1, 2, 2, 3, 100}, the mean is 21.6 (pulled up by the outlier 100), the median is 2 (the middle value), and the mode is 2 (most frequent). The median and mode better represent the typical value here.</p>
+<p>A common guideline: for <strong>normally distributed data</strong>, use the mean. For <strong>skewed distributions</strong> (income, property prices, response times), use the median. For <strong>categorical or discrete data</strong> (shoe sizes, survey ratings), use the mode.</p>`,
+  },
+  {
+    title: "Weighted Mean and Other Types of Averages",
+    content: `<p>The arithmetic mean treats every value equally, but sometimes values carry different importance. A <strong>weighted mean</strong> multiplies each value by a weight before summing and dividing by the total weight.</p>
+<p>For example, if your final grade is 40% exam + 30% coursework + 30% project, and you scored 85, 90, and 78 respectively: weighted mean = (85×0.4) + (90×0.3) + (78×0.3) = 34 + 27 + 23.4 = <strong>84.4</strong>. A simple mean would give 84.3 — close in this case, but the difference grows when weights are uneven.</p>
+<p>Other types of averages include the <strong>geometric mean</strong> (used for growth rates and compound returns — it multiplies values and takes the nth root), the <strong>harmonic mean</strong> (used for rates and ratios — it averages the reciprocals), and the <strong>trimmed mean</strong> (removes the top and bottom percentiles to reduce the effect of outliers).</p>`,
+  },
 ];
 
 export default function MeanCalculatorPage() {

@@ -65,6 +65,25 @@ const sections: ToolSectionItem[] = [
 <li><strong>Education:</strong> The most common score on a test can highlight whether the difficulty was well-calibrated.</li>
 </ul>`,
   },
+  {
+    title: "Understanding Unimodal, Bimodal, and Multimodal Distributions",
+    content: `<p>The number of modes in a dataset reveals important information about its underlying structure:</p>
+<ul>
+<li><strong>Unimodal (one mode):</strong> A single peak — the most common pattern. Most natural measurements (heights, temperatures, test scores) are unimodal.</li>
+<li><strong>Bimodal (two modes):</strong> Two distinct peaks suggest the data comes from <strong>two overlapping groups</strong>. For example, the commute times of employees might be bimodal if some live nearby (short commute) and others in the suburbs (long commute).</li>
+<li><strong>Multimodal (three or more modes):</strong> Multiple peaks indicate several distinct subgroups or categories within the data.</li>
+<li><strong>No mode:</strong> Every value appears exactly once. Common in small datasets or continuous measurements with high precision.</li>
+</ul>
+<p>When you encounter a bimodal or multimodal distribution, consider whether the data should be <strong>split into separate groups</strong> for analysis. Averaging across two distinct populations can mask important differences between them.</p>`,
+  },
+  {
+    title: "When to Use Mode Instead of Mean or Median",
+    content: `<p>The mode is the right measure of central tendency in several specific situations:</p>
+<p><strong>Categorical data:</strong> The mean and median require numeric values, but the mode works with any data type. "What is the most popular pizza topping?" can only be answered by the mode.</p>
+<p><strong>Discrete data with natural categories:</strong> For shoe sizes (7, 8, 9, 10…), the mode tells retailers which size to stock the most. A mean of 8.6 is not a real shoe size.</p>
+<p><strong>Highly skewed data:</strong> When extreme outliers make the mean misleading and the dataset is too small for the median to be stable, the mode provides a practical "most likely value."</p>
+<p><strong>Quick summary:</strong> Use the mean for symmetric numeric data, the median for skewed numeric data, and the mode for categorical data or when you need the single most common outcome.</p>`,
+  },
 ];
 
 export default function ModeCalculatorPage() {
