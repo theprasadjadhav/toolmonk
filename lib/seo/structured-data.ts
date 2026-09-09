@@ -117,6 +117,7 @@ export function buildBlogPostingSchema(article: {
   description: string;
   slug: string;
   publishedAt: string;
+  updatedAt?: string;
   readingTime: number;
   content: string;
 }) {
@@ -127,6 +128,7 @@ export function buildBlogPostingSchema(article: {
     headline: article.title,
     description: article.description,
     datePublished: article.publishedAt,
+    ...(article.updatedAt ? { dateModified: article.updatedAt } : {}),
     url: `${BASE_URL}/blog/${article.slug}`,
     image: `${BASE_URL}/blog/${article.slug}/opengraph-image`,
     author: { "@type": "Organization", name: BRAND_NAME, url: BASE_URL },

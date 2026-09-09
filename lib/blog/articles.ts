@@ -4,6 +4,7 @@ export interface BlogArticle {
   description: string;
   category: string;
   publishedAt: string;
+  updatedAt?: string;
   readingTime: number;
   toolSlug?: string;
   content: string;

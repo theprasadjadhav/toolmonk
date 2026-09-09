@@ -104,6 +104,17 @@ export default async function BlogArticlePage({ params }: PageProps) {
                 <time dateTime={article.publishedAt}>
                   {formatDate(article.publishedAt)}
                 </time>
+                {article.updatedAt && (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span>
+                      Updated{" "}
+                      <time dateTime={article.updatedAt}>
+                        {formatDate(article.updatedAt)}
+                      </time>
+                    </span>
+                  </>
+                )}
                 <span aria-hidden="true">·</span>
                 <span>{article.readingTime} min read</span>
               </div>
