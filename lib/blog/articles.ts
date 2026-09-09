@@ -1038,6 +1038,140 @@ ValueError: invalid literal for int() with base 10: 'abc'</pre>
 <h2>Which to Choose for a New Project</h2>
 <p>Building a new web application from scratch with no existing constraints: Python with FastAPI or Django gives you a modern, well-maintained ecosystem with better type support and cleaner language design. Working with an existing PHP codebase or the WordPress ecosystem: PHP is the pragmatic choice. Starting web development for the first time with no prior exposure: Python's syntax is more consistent and cleaner, making it a gentler learning environment — though if your goal is specifically WordPress or shared-hosting work, PHP is where you need to end up.</p>`,
   },
+  {
+    slug: "word-count-seo-guide",
+    title: "How Long Should a Blog Post Be? Word Count Guide for SEO",
+    description:
+      "There is no magic word count for SEO, but content length matters. Learn the ideal word count for blog posts, product pages, and landing pages based on real data.",
+    category: "seo-tools",
+    publishedAt: "2026-09-09",
+    readingTime: 7,
+    toolSlug: "word-counter",
+    content: `<div style="background:#111114;border-left:3px solid #ff5c57;padding:16px 20px;margin-bottom:24px"><p style="font-weight:700;margin-bottom:8px">Key Takeaways</p><ul style="margin:0"><li>There is no universal "ideal" word count — the right length is whatever fully covers the topic better than competing pages.</li><li>For most informational blog posts, 1,000–1,500 words is a competitive starting point; YMYL topics often require 2,000+.</li><li>Content quality and search intent matter more than hitting a number — a concise 600-word answer beats a padded 2,000-word article.</li><li>Use competitor analysis (check the top 5 results) to benchmark word count for any specific keyword.</li><li>Thin pages (under 300 words of unique body content) are the most common content-quality issue flagged by audits.</li></ul></div>
+<p>One of the most common SEO questions is "how many words should my blog post be?" The honest answer is: <strong>it depends entirely on the topic, the competition, and the search intent</strong>. But data and experience do give us useful benchmarks.</p>
+<h2>Does Word Count Directly Affect Rankings?</h2>
+<p>Google has stated repeatedly that word count is not a ranking factor. A page does not rank higher simply because it has more words. However, <strong>content depth</strong> — which correlates with word count — does affect rankings indirectly. Longer content tends to cover more subtopics, answer more related questions, include more internal links, and earn more backlinks. These factors do influence rankings.</p>
+<p>The key distinction: word count is a <strong>proxy for comprehensiveness</strong>, not a direct signal. Padding an article with filler to hit a word count target is counterproductive — Google's helpful content system specifically targets content that exists to game search engines rather than serve users.</p>
+<h2>What Word Count Should You Target by Content Type?</h2>
+<p>These benchmarks are based on industry research and SERP analysis, not arbitrary rules:</p>
+<ul>
+<li><strong>Short blog post or news update:</strong> 500–800 words. Suitable for announcements, quick tips, single-question answers, and narrow topics where brevity is a feature.</li>
+<li><strong>Standard blog post:</strong> 1,000–1,500 words. Works for how-to guides, listicles, tool comparisons, and moderately competitive informational queries.</li>
+<li><strong>In-depth guide or pillar page:</strong> 2,000–3,500 words. Targets competitive head terms where the top-ranking pages are comprehensive, multi-section resources.</li>
+<li><strong>Product or service page:</strong> 300–800 words of unique description. Enough to explain the value proposition and answer key objections without overwhelming visitors.</li>
+<li><strong>Landing page:</strong> 500–1,000 words. Balances persuasion with brevity — long enough to build trust, short enough to maintain focus on the conversion action.</li>
+<li><strong>Meta description:</strong> 150–160 characters (not words). Google truncates beyond this in search results.</li>
+<li><strong>Title tag:</strong> 50–60 characters. Aim for the full title to display without truncation.</li>
+</ul>
+<h2>How to Determine the Right Length for a Specific Keyword</h2>
+<p>Instead of following generic benchmarks, here is a data-driven method:</p>
+<ol>
+<li><strong>Search your target keyword in Google.</strong> Open the top 5 organic results (skip ads and featured snippets).</li>
+<li><strong>Measure each page's body content word count.</strong> Use a word counter tool — paste only the main content, excluding navigation, footer, sidebars, and comments.</li>
+<li><strong>Calculate the average and the range.</strong> If the top 5 results average 1,800 words and range from 1,200 to 2,500, your content should aim for at least 1,500 words to be competitive.</li>
+<li><strong>Check what they cover that you do not.</strong> The gap is not just word count — it is topics, questions answered, examples provided, and data cited.</li>
+</ol>
+<p>This method works because Google has already tested different content lengths for your keyword and the results page reflects what users find most useful.</p>
+<h2>When Shorter Content Wins</h2>
+<p>Not every query rewards length. Some searches have <strong>quick-answer intent</strong>: "what time is it in Tokyo", "USD to EUR", "boiling point of water". For these, a concise answer with a functional tool outperforms a 2,000-word article. If Google shows a featured snippet, a knowledge panel, or a calculator widget at position zero, the intent is clear — users want a fast answer, not a deep dive.</p>
+<p>Similarly, <strong>tool pages</strong> (calculators, converters, generators) rank on functionality first and content second. A word counter does not need 3,000 words about word counting — it needs a working counter with enough supporting content to demonstrate expertise and answer follow-up questions.</p>
+<h2>Signs Your Content Is Too Thin</h2>
+<p>If a page has fewer than 300 words of unique body content (excluding boilerplate), it is at risk of being flagged as <strong>thin content</strong>. Signs that content depth is hurting your rankings:</p>
+<ul>
+<li>High impressions but zero clicks in Search Console — Google shows the page but users don't find it compelling enough to click.</li>
+<li>The page ranks on page 3–5 and won't move higher despite technical SEO being clean.</li>
+<li>Competitors for the same keyword have significantly more content, more sections, and more supporting data.</li>
+<li>The page has a high bounce rate and low time-on-page compared to similar pages on your site.</li>
+</ul>
+<p>The fix is not to add words for the sake of words — it is to add <strong>value</strong>: worked examples, data tables, FAQs, diagrams, or expert insights that competing pages lack.</p>`,
+  },
+  {
+    slug: "file-format-guide",
+    title: "Understanding File Formats: When to Use PDF, DOCX, ODT, and More",
+    description:
+      "PDF, DOCX, ODT, XLSX — every file format has trade-offs. Learn which format to use for documents, spreadsheets, and presentations based on compatibility, editing, and sharing needs.",
+    category: "converters",
+    publishedAt: "2026-09-09",
+    readingTime: 6,
+    toolSlug: "master-file-converter",
+    content: `<div style="background:#111114;border-left:3px solid #ff5c57;padding:16px 20px;margin-bottom:24px"><p style="font-weight:700;margin-bottom:8px">Key Takeaways</p><ul style="margin:0"><li>Use PDF for final, read-only distribution — it preserves formatting across every device and OS.</li><li>Use DOCX for collaborative editing in Microsoft Office environments.</li><li>Use ODT when you need an open standard that is not tied to any vendor.</li><li>Converting between formats is straightforward with online tools, but complex formatting may shift — always review after conversion.</li><li>Choose the format based on who will receive the file and what they need to do with it.</li></ul></div>
+<p>Choosing the wrong file format can mean lost formatting, broken layouts, or files that recipients cannot open. Understanding the strengths and limitations of each format helps you pick the right one every time.</p>
+<h2>What Is PDF and When Should You Use It?</h2>
+<p>PDF (Portable Document Format) was created by Adobe in 1993 to solve a specific problem: sharing documents that look identical on every device, operating system, and printer. A PDF embeds fonts, images, and layout instructions into a single file. What you see is exactly what the recipient sees.</p>
+<p><strong>Use PDF for:</strong> Invoices, contracts, resumes, reports, print-ready designs, and any document that should not be edited by the recipient. PDF is the standard for "final" documents.</p>
+<p><strong>Avoid PDF when:</strong> The recipient needs to edit the content. While PDF editors exist, editing a PDF is cumbersome compared to editing a DOCX. If collaboration is the goal, send a DOCX or share via Google Docs.</p>
+<h2>What Is DOCX and When Should You Use It?</h2>
+<p>DOCX is the default format for Microsoft Word since 2007. It is an XML-based format (actually a ZIP archive containing XML files) that stores text, formatting, images, and metadata. It is the most widely used format for editable documents in business environments.</p>
+<p><strong>Use DOCX for:</strong> Documents that need to be edited, reviewed, or collaborated on in Microsoft Office. Track Changes, comments, and revision history all work natively in DOCX.</p>
+<p><strong>Limitations:</strong> Formatting can shift when opened in non-Microsoft applications (Google Docs, LibreOffice). Complex layouts, custom fonts, and advanced formatting are most reliably preserved only in Microsoft Word itself.</p>
+<h2>What Is ODT and When Should You Use It?</h2>
+<p>ODT (Open Document Text) is an open-standard format maintained by OASIS. It is the default format for LibreOffice Writer and other open-source office suites. Unlike DOCX, ODT is not controlled by any single vendor.</p>
+<p><strong>Use ODT for:</strong> Environments that use LibreOffice or OpenOffice, government or public-sector documents that require open standards, and long-term archival where vendor independence matters.</p>
+<p><strong>Limitations:</strong> Microsoft Word can open ODT files but may not render all formatting perfectly. If your recipient uses Word, sending DOCX avoids potential layout issues.</p>
+<h2>How to Convert Between File Formats</h2>
+<p>Conversion between document formats is common and usually straightforward:</p>
+<ul>
+<li><strong>DOCX to PDF:</strong> Most word processors (Word, Google Docs, LibreOffice) have "Export as PDF" or "Save as PDF" built in. This is the most reliable conversion — layout is preserved exactly.</li>
+<li><strong>PDF to DOCX:</strong> Requires OCR or extraction tools. The result depends on the PDF's structure — simple text documents convert well; complex layouts with columns, tables, and images may need manual cleanup.</li>
+<li><strong>ODT to DOCX:</strong> LibreOffice can save directly as DOCX. Alternatively, use an online converter. Simple documents convert cleanly; advanced formatting may shift.</li>
+<li><strong>XLSX to PDF:</strong> Spreadsheets convert to PDF for sharing read-only data. Set print area and page breaks before converting to ensure the layout makes sense on paper.</li>
+</ul>
+<p>For any conversion involving complex formatting, always <strong>review the output</strong> before sending. Automated converters handle 90% of cases well, but the remaining 10% — custom fonts, nested tables, embedded objects — may need manual adjustment.</p>
+<h2>Quick Reference: Which Format for Which Situation</h2>
+<ul>
+<li><strong>Sending a resume:</strong> PDF — preserves your formatting exactly</li>
+<li><strong>Collaborating on a report:</strong> DOCX (or Google Docs for real-time collaboration)</li>
+<li><strong>Government/public filing:</strong> ODT or PDF, depending on requirements</li>
+<li><strong>Printing a presentation:</strong> PDF — ensures slides print as designed</li>
+<li><strong>Sharing data for analysis:</strong> XLSX or CSV — keep it editable</li>
+<li><strong>Archiving documents long-term:</strong> PDF/A (archival PDF) or ODT (open standard)</li>
+</ul>`,
+  },
+  {
+    slug: "date-format-guide",
+    title: "Date Formats Explained: ISO 8601, Unix Timestamps, and Locale Formats",
+    description:
+      "Dates are displayed differently across countries, APIs, and databases. Learn the major date formats — ISO 8601, Unix timestamps, RFC 2822 — and when to use each.",
+    category: "date-time-tools",
+    publishedAt: "2026-09-09",
+    readingTime: 6,
+    toolSlug: "date-formatter",
+    content: `<div style="background:#111114;border-left:3px solid #ff5c57;padding:16px 20px;margin-bottom:24px"><p style="font-weight:700;margin-bottom:8px">Key Takeaways</p><ul style="margin:0"><li>ISO 8601 (<code>2026-09-09T14:30:00Z</code>) is the international standard — use it for APIs, databases, and any cross-timezone context.</li><li>Unix timestamps (seconds since 1970-01-01) are compact and timezone-free — ideal for storage and computation.</li><li>Locale formats (MM/DD/YYYY vs DD/MM/YYYY) are for human display only — never use them for data exchange.</li><li>Always store dates in UTC and convert to local time only at display time.</li><li>The difference between "09/10/2026" meaning September 10 (US) or October 9 (Europe) has caused real-world bugs — be explicit about format.</li></ul></div>
+<p>Dates seem simple until you have to pass them between systems. The same date — September 9, 2026 — can be written as <code>2026-09-09</code>, <code>09/09/2026</code>, <code>9/9/26</code>, <code>1788825600</code>, or <code>Tue, 09 Sep 2026 00:00:00 GMT</code>. Each format has a purpose, and using the wrong one causes bugs that are notoriously hard to diagnose.</p>
+<h2>What Is ISO 8601 and Why Is It the Standard?</h2>
+<p>ISO 8601 is the international standard for representing dates and times. The format is: <code>YYYY-MM-DDTHH:mm:ssZ</code>.</p>
+<ul>
+<li><code>2026-09-09</code> — date only</li>
+<li><code>2026-09-09T14:30:00</code> — date and time (local)</li>
+<li><code>2026-09-09T14:30:00Z</code> — date and time in UTC (the <code>Z</code> means "Zulu time" = UTC)</li>
+<li><code>2026-09-09T14:30:00+05:30</code> — date and time with timezone offset (IST)</li>
+</ul>
+<p>ISO 8601 is unambiguous: the year comes first, so there is no confusion between MM/DD and DD/MM. It sorts correctly as a string (lexicographic order = chronological order). Every major programming language, database, and API supports it natively. <strong>Use ISO 8601 whenever you exchange dates between systems, store them in a database, or include them in an API response.</strong></p>
+<h2>What Is a Unix Timestamp?</h2>
+<p>A Unix timestamp (also called epoch time or POSIX time) is the number of seconds that have elapsed since <strong>January 1, 1970, 00:00:00 UTC</strong> — a moment called the Unix epoch. For example, <code>1788825600</code> represents September 9, 2026 at midnight UTC.</p>
+<p><strong>Advantages:</strong> Timezone-free (always UTC), compact (a single integer), trivial to compare and compute differences (just subtract), and universally supported in databases and programming languages.</p>
+<p><strong>Disadvantages:</strong> Not human-readable. You cannot glance at <code>1788825600</code> and know it is September 2026. Always convert to a readable format before displaying to users.</p>
+<p><strong>Watch out for milliseconds vs seconds:</strong> JavaScript's <code>Date.now()</code> returns milliseconds (13 digits). Most server-side languages and databases use seconds (10 digits). Mixing them up produces dates in the year 50,000+.</p>
+<h2>What Are Locale-Specific Date Formats?</h2>
+<p>Different regions display dates differently for human readers:</p>
+<ul>
+<li><strong>United States:</strong> MM/DD/YYYY — <code>09/09/2026</code></li>
+<li><strong>Europe and most of the world:</strong> DD/MM/YYYY — <code>09/09/2026</code> (same string, different meaning!)</li>
+<li><strong>Japan, China, Korea:</strong> YYYY/MM/DD — <code>2026/09/09</code> (matches ISO 8601 order)</li>
+<li><strong>Written English:</strong> "September 9, 2026" or "9 September 2026"</li>
+</ul>
+<p><strong>The danger:</strong> <code>03/04/2026</code> means March 4 in the US but April 3 in Europe. This ambiguity has caused real-world failures in medical records, financial transactions, and international contracts. Never use locale formats for data exchange — use ISO 8601 or Unix timestamps instead. Locale formats are for <strong>display only</strong>.</p>
+<h2>What Is RFC 2822 Date Format?</h2>
+<p>RFC 2822 defines the date format used in email headers and HTTP headers: <code>Tue, 09 Sep 2026 14:30:00 +0000</code>. It is human-readable and includes the timezone offset, but it is less compact than ISO 8601 and harder to parse programmatically. You will encounter it in email metadata, HTTP <code>Date</code> headers, and RSS feeds.</p>
+<h2>Best Practices for Handling Dates in Software</h2>
+<ul>
+<li><strong>Store in UTC.</strong> Always store dates in UTC in your database. Convert to the user's local timezone only at display time. This prevents timezone-related bugs when users in different regions access the same data.</li>
+<li><strong>Use ISO 8601 for APIs.</strong> JSON APIs should send and receive dates as ISO 8601 strings. Include the timezone offset or use <code>Z</code> for UTC.</li>
+<li><strong>Use Unix timestamps for computation.</strong> When calculating durations, differences, or sorting by date, Unix timestamps (integers) are simpler and faster than parsing date strings.</li>
+<li><strong>Never trust user-entered date strings.</strong> Use a date picker UI that outputs a structured format. If you must accept text input, validate and parse it immediately with a library.</li>
+<li><strong>Use a date library.</strong> JavaScript: <code>date-fns</code> or <code>dayjs</code>. Python: <code>datetime</code> + <code>pytz</code> or <code>zoneinfo</code>. Java: <code>java.time</code> (JSR-310). These handle timezone conversions, leap years, DST transitions, and edge cases that hand-written date code inevitably gets wrong.</li>
+</ul>`,
+  },
 ];
 
 export function getArticle(slug: string): BlogArticle | undefined {
