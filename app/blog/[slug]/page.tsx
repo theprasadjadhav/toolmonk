@@ -48,7 +48,9 @@ export default async function BlogArticlePage({ params }: PageProps) {
   const article = getArticle(slug);
   if (!article) notFound();
 
-  const otherArticles = ARTICLES.filter((a) => a.slug !== article.slug).slice(0, 3);
+  const sameCategory = ARTICLES.filter((a) => a.slug !== article.slug && a.category === article.category);
+  const otherCategory = ARTICLES.filter((a) => a.slug !== article.slug && a.category !== article.category);
+  const otherArticles = [...sameCategory, ...otherCategory].slice(0, 3);
   const relatedTool = article.toolSlug ? TOOLS.find((t) => t.slug === article.toolSlug) : null;
 
   const blogSchema = buildBlogPostingSchema(article);
