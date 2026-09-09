@@ -406,7 +406,7 @@ export const SUBCATEGORIES: SubcategoryMeta[] = [
     slug: "unit",
     path: "/converters/unit",
     title: "Unit Converters",
-    description: "Length, weight, temperature, speed, area, volume, pressure, and 8 more categories. Uses exact SI and NIST conversion factors — accurate to 10+ significant figures.",
+    description: "Length, weight, temperature, speed, area, volume, pressure, and 8 more categories. Uses exact SI and NIST conversion factors",
     category: "converters",
     icon: "📏",
     overview: {
@@ -450,7 +450,7 @@ export const SUBCATEGORIES: SubcategoryMeta[] = [
     slug: "file",
     path: "/converters/file",
     title: "File Converters",
-    description: "Free file converters — PDF to Word, Word to PDF, PowerPoint to PDF, Excel to PDF, JPG to PNG, PNG to WebP, and image to PDF. Files deleted from server after download.",
+    description: "Free file converters — PDF to Word, Word to PDF, PowerPoint to PDF, Excel to PDF, JPG to PNG, PNG to WebP, and image to PDF.",
     category: "converters",
     icon: "📁",
     overview: {
@@ -471,7 +471,7 @@ export const SUBCATEGORIES: SubcategoryMeta[] = [
     slug: "currency",
     path: "/converters/currency",
     title: "Currency Converters",
-    description: "Free currency converter — real-time mid-market exchange rates for 150+ world currencies. Covers USD, EUR, GBP, INR, JPY, AED, and every major traded pair. Rates updated daily.",
+    description: "Free currency converter — real-time mid-market exchange rates for 150+ world currencies. Covers USD, EUR, GBP, INR, JPY, AED, and every major traded pair.",
     category: "converters",
     icon: "💱",
     overview: {
@@ -569,7 +569,7 @@ export const SUBCATEGORIES: SubcategoryMeta[] = [
     slug: "code",
     path: "/dev-tools/code",
     title: "Code Tools",
-    description: "Free developer code tools — regex tester, UUID generator, cron expression builder, Unix timestamp converter, Markdown preview, and code snapshot. Runs in your browser.",
+    description: "Free developer code tools — regex tester, UUID generator, cron expression builder, Unix timestamp converter, Markdown preview, and code snapshot.",
     category: "dev-tools",
     icon: "⌨️",
     overview: {
@@ -596,7 +596,7 @@ export const TOOLS: ToolMeta[] = [
     path: "/calculators/basic/percentage-calculator",
     title: "Percentage Calculator",
     description:
-      "Find what percent X is of Y, calculate percentage increase or decrease, or back-calculate the original value from a percentage. Free percentage calculator with instant results.",
+      "Find what percent X is of Y, calculate percentage increase or decrease, or back-calculate the original value from a percentage.",
     category: "calculators",
     subcategory: "basic",
     keywords: ["percentage calculator", "percent calculator", "calculate percentage", "percent of", "percentage increase"],
@@ -609,7 +609,7 @@ export const TOOLS: ToolMeta[] = [
     path: "/calculators/basic/average-calculator",
     title: "Average Calculator",
     description:
-      "Enter any list of numbers to instantly get the arithmetic mean, total sum, and count. Supports any quantity of values — free average calculator, results update as you type.",
+      "Enter any list of numbers to instantly get the arithmetic mean, total sum, and count. Supports any quantity of values",
     category: "calculators",
     subcategory: "basic",
     keywords: ["average calculator", "mean calculator", "arithmetic mean", "calculate average"],
@@ -621,7 +621,7 @@ export const TOOLS: ToolMeta[] = [
     path: "/calculators/basic/ratio-calculator",
     title: "Ratio Calculator",
     description:
-      "Simplify ratios, solve for an unknown in a proportion, and find equivalent ratios for any scale. Free ratio calculator for cooking, mixing, and recipe conversions.",
+      "Simplify ratios, solve for an unknown in a proportion, and find equivalent ratios for any scale. Free ratio calculator for cooking, mixing",
     category: "calculators",
     subcategory: "basic",
     keywords: ["ratio calculator", "proportion calculator", "simplify ratio", "solve proportion"],
@@ -633,7 +633,7 @@ export const TOOLS: ToolMeta[] = [
     path: "/calculators/basic/fraction-calculator",
     title: "Fraction Calculator",
     description:
-      "Add, subtract, multiply, and divide fractions with step-by-step working shown. Free fraction calculator — results are simplified automatically and converted to decimals.",
+      "Add, subtract, multiply, and divide fractions with step-by-step working shown. Free fraction calculator",
     category: "calculators",
     subcategory: "basic",
     keywords: ["fraction calculator", "add fractions", "simplify fraction", "fraction to decimal"],
@@ -645,7 +645,7 @@ export const TOOLS: ToolMeta[] = [
     path: "/calculators/basic/exponent-calculator",
     title: "Exponent Calculator",
     description:
-      "Raise any base to any power — including negative and fractional exponents. Full-precision exponent calculator for any real number, runs instantly in your browser.",
+      "Raise any base to any power — including negative and fractional exponents. Full-precision exponent calculator for any real number",
     category: "calculators",
     subcategory: "basic",
     keywords: ["exponent calculator", "power calculator", "calculate power", "base exponent", "x to the power of n"],
@@ -669,7 +669,7 @@ export const TOOLS: ToolMeta[] = [
     path: "/calculators/basic/scientific-calculator",
     title: "Scientific Calculator",
     description:
-      "Full-featured scientific calculator with sin, cos, tan, log, ln, π, and e. Handles trigonometry, logarithms, roots, and all advanced math — no installation needed.",
+      "Full-featured scientific calculator with sin, cos, tan, log, ln, π, and e. Handles trigonometry, logarithms, roots, and all advanced math",
     category: "calculators",
     subcategory: "basic",
     keywords: ["scientific calculator", "online calculator", "sin cos tan", "logarithm calculator", "advanced calculator"],
@@ -698,7 +698,7 @@ export const TOOLS: ToolMeta[] = [
     path: "/calculators/finance/loan-calculator",
     title: "Loan Calculator",
     description:
-      "Compute monthly payments, total interest, and a full amortization schedule for any loan. Enter amount, rate, and term — free loan calculator with complete repayment breakdown.",
+      "Compute monthly payments, total interest, and a full amortization schedule for any loan. Enter amount, rate, and term",
     category: "calculators",
     subcategory: "finance",
     keywords: ["loan calculator", "monthly payment calculator", "loan amortization", "interest rate calculator"],
@@ -711,7 +711,7 @@ export const TOOLS: ToolMeta[] = [
     path: "/calculators/finance/emi-calculator",
     title: "EMI Calculator",
     description:
-      "Calculate Equated Monthly Installments for home, car, or personal loans. Enter loan amount, interest rate, and tenure — EMI calculator shows the full repayment schedule.",
+      "Calculate Equated Monthly Installments for home, car, or personal loans. Enter loan amount, interest rate, and tenure",
     category: "calculators",
     subcategory: "finance",
     keywords: ["emi calculator", "equated monthly installment", "loan emi", "emi calculation"],
@@ -723,7 +723,7 @@ export const TOOLS: ToolMeta[] = [
     path: "/calculators/finance/mortgage-calculator",
     title: "Mortgage Calculator",
     description:
-      "Estimate monthly mortgage payments covering principal, interest, taxes, and insurance (PITI). Enter loan amount, rate, and term to plan your home purchase budget.",
+      "Estimate monthly mortgage payments covering principal, interest, taxes, and insurance (PITI). Enter loan amount, rate",
     category: "calculators",
     subcategory: "finance",
     keywords: ["mortgage calculator", "home loan calculator", "mortgage payment", "piti calculator"],
@@ -747,7 +747,7 @@ export const TOOLS: ToolMeta[] = [
     path: "/calculators/finance/compound-interest-calculator",
     title: "Compound Interest Calculator",
     description:
-      "See how money grows with daily, monthly, or yearly compounding. Compound interest calculator shows a year-by-year breakdown of balance and total earnings over time.",
+      "See how money grows with daily, monthly, or yearly compounding. Compound interest calculator shows a year-by-year breakdown of balance and total earnings ove",
     category: "calculators",
     subcategory: "finance",
     keywords: ["compound interest calculator", "compounding calculator", "interest on interest", "investment growth"],
@@ -759,7 +759,7 @@ export const TOOLS: ToolMeta[] = [
     path: "/calculators/finance/investment-calculator",
     title: "Investment Calculator",
     description:
-      "Project the future value of any investment at a given return rate. Shows total contributions, interest earned, and final balance year by year — free investment calculator.",
+      "Project the future value of any investment at a given return rate. Shows total contributions, interest earned, and final balance year by year",
     category: "calculators",
     subcategory: "finance",
     keywords: ["investment calculator", "return on investment", "roi calculator", "future value calculator"],
@@ -795,7 +795,7 @@ export const TOOLS: ToolMeta[] = [
     path: "/calculators/finance/tax-calculator",
     title: "Tax Calculator",
     description:
-      "Estimate your income tax from gross salary, filing status, and deductions. Shows effective tax rate, tax owed, and after-tax take-home pay — free tax calculator.",
+      "Estimate your income tax from gross salary, filing status, and deductions. Shows effective tax rate, tax owed, and after-tax take-home pay",
     category: "calculators",
     subcategory: "finance",
     keywords: ["tax calculator", "income tax calculator", "tax estimator", "tax bracket calculator"],
@@ -821,7 +821,7 @@ export const TOOLS: ToolMeta[] = [
     path: "/calculators/health/bmi-calculator",
     title: "BMI Calculator",
     description:
-      "Calculate Body Mass Index from height and weight in metric or imperial units. Shows your BMI score and category: Underweight, Normal weight, Overweight, or Obese.",
+      "Calculate Body Mass Index from height and weight in metric or imperial units. Shows your BMI score and category: Underweight, Normal weight, Overweight",
     category: "calculators",
     subcategory: "health",
     keywords: ["bmi calculator", "body mass index", "bmi chart", "healthy weight", "overweight calculator"],
@@ -846,7 +846,7 @@ export const TOOLS: ToolMeta[] = [
     path: "/calculators/health/body-fat-calculator",
     title: "Body Fat Calculator",
     description:
-      "Estimate body fat percentage using the US Navy method (waist, neck, height) or BMI. Shows your result alongside standard fitness categories — free body fat calculator.",
+      "Estimate body fat percentage using the US Navy method (waist, neck, height) or BMI. Shows your result alongside standard fitness categories",
     category: "calculators",
     subcategory: "health",
     keywords: ["body fat calculator", "body fat percentage", "navy method body fat", "fat percentage calculator"],
@@ -944,7 +944,7 @@ export const TOOLS: ToolMeta[] = [
     path: "/calculators/math/permutation-calculator",
     title: "Permutation Calculator",
     description:
-      "Calculate ordered arrangements P(n,r) — choose r items from n where order matters. Step-by-step permutation calculator for statistics and combinatorics coursework.",
+      "Calculate ordered arrangements P(n,r) — choose r items from n where order matters. Step-by-step permutation calculator for statistics and combinatorics cours",
     category: "calculators",
     subcategory: "math",
     keywords: ["permutation calculator", "nPr", "ordered arrangements", "permutation formula"],
@@ -956,7 +956,7 @@ export const TOOLS: ToolMeta[] = [
     path: "/calculators/math/combination-calculator",
     title: "Combination Calculator",
     description:
-      "Calculate unordered selections C(n,r) — choose r items from n where order doesn't matter. Combination calculator with step-by-step working for statistics and probability.",
+      "Calculate unordered selections C(n,r) — choose r items from n where order doesn't matter. Combination calculator with step-by-step working for statistics and",
     category: "calculators",
     subcategory: "math",
     keywords: ["combination calculator", "nCr", "binomial coefficient", "combination formula"],
@@ -1031,7 +1031,7 @@ export const TOOLS: ToolMeta[] = [
     path: "/calculators/statistics/probability-calculator",
     title: "Probability Calculator",
     description:
-      "Compute single-event, combined (AND/OR), and conditional probability P(A|B). Handles both independent and dependent event scenarios — free probability calculator.",
+      "Compute single-event, combined (AND/OR), and conditional probability P(A|B). Handles both independent and dependent event scenarios",
     category: "calculators",
     subcategory: "statistics",
     keywords: ["probability calculator", "calculate probability", "event probability", "conditional probability"],
@@ -1720,7 +1720,7 @@ export const TOOLS: ToolMeta[] = [
     path: "/dev-tools/encoding/html-encode",
     title: "HTML Encoder",
     description:
-      "Escape HTML special characters like <, >, and & into safe entities for web pages and databases. Free html encoder — instant encoding, nothing sent to any server.",
+      "Escape HTML special characters like <, >, and & into safe entities for web pages and databases. Free html encoder",
     category: "dev-tools",
     subcategory: "encoding",
     keywords: ["html encoder", "html entities", "escape html", "html encode online"],
@@ -1732,7 +1732,7 @@ export const TOOLS: ToolMeta[] = [
     path: "/dev-tools/encoding/html-decode",
     title: "HTML Decoder",
     description:
-      "Convert HTML entities and numeric character references back to plain readable text. Handles &amp;, &lt;, &gt; and all standard named entities — free html decoder.",
+      "Convert HTML entities and numeric character references back to plain readable text. Handles &amp;, &lt;, &gt; and all standard named entities",
     category: "dev-tools",
     subcategory: "encoding",
     keywords: ["html decoder", "decode html entities", "unescape html", "html decode online"],
@@ -1787,7 +1787,7 @@ export const TOOLS: ToolMeta[] = [
     aliasOf: "password-generator",
     path: "/dev-tools/security/password-generator",
     title: "Password Generator",
-    description: "Generate strong random passwords with custom length, uppercase, digits, and symbols. Includes a strength meter — free password generator, nothing sent to any server.",
+    description: "Generate strong random passwords with custom length, uppercase, digits, and symbols. Includes a strength meter",
     category: "dev-tools",
     subcategory: "security",
     keywords: ["password generator", "strong password", "random password", "secure password generator"],
@@ -1825,7 +1825,7 @@ export const TOOLS: ToolMeta[] = [
     path: "/dev-tools/code/regex-tester",
     title: "Regex Tester",
     description:
-      "Test regular expressions in real time with live match highlighting, capture group inspection, and support for global, multiline, and case-insensitive flags — free regex tester.",
+      "Test regular expressions in real time with live match highlighting, capture group inspection, and support for global, multiline, and case-insensitive flags",
     category: "dev-tools",
     subcategory: "code",
     keywords: ["regex tester", "regular expression tester", "regex online", "test regex", "regex debugger"],
@@ -1851,7 +1851,7 @@ export const TOOLS: ToolMeta[] = [
     path: "/dev-tools/code/cron-generator",
     title: "Cron Expression Generator",
     description:
-      "Build cron schedules with a visual editor — preview the next scheduled run times and get a plain-English description of each expression. Supports 5-field and Quartz 7-field syntax.",
+      "Build cron schedules with a visual editor — preview the next scheduled run times and get a plain-English description of each expression.",
     category: "dev-tools",
     subcategory: "code",
     keywords: ["cron generator", "cron expression", "cron builder", "cron schedule", "cron syntax"],
@@ -1863,7 +1863,7 @@ export const TOOLS: ToolMeta[] = [
     path: "/dev-tools/code/timestamp-converter",
     title: "Timestamp Converter",
     description:
-      "Convert Unix epoch timestamps to human-readable dates and vice versa. Supports seconds and milliseconds, with output in UTC and your local timezone — free timestamp converter.",
+      "Convert Unix epoch timestamps to human-readable dates and vice versa. Supports seconds and milliseconds, with output in UTC and your local timezone",
     category: "dev-tools",
     subcategory: "code",
     keywords: ["timestamp converter", "unix timestamp", "epoch converter", "unix time", "epoch to date"],
@@ -1890,7 +1890,7 @@ export const TOOLS: ToolMeta[] = [
     path: "/dev-tools/code/code-snapshot",
     title: "Code Snapshot",
     description:
-      "Turn any code snippet into a beautiful shareable image. Pick from 8 syntax themes, gradient backgrounds, and window chrome styles — exports PNG, no signup needed.",
+      "Turn any code snippet into a beautiful shareable image. Pick from 8 syntax themes, gradient backgrounds, and window chrome styles",
     category: "dev-tools",
     subcategory: "code",
     keywords: [
@@ -1926,7 +1926,7 @@ export const TOOLS: ToolMeta[] = [
     path: "/text-tools/character-counter",
     title: "Character Counter",
     description:
-      "Count characters with and without spaces, track word count, and see letter frequency distribution. Ideal for tweets, bios, and SEO meta description length checks.",
+      "Count characters with and without spaces, track word count, and see letter frequency distribution. Ideal for tweets, bios",
     category: "text-tools",
     keywords: ["character counter", "count characters", "character count", "text length counter"],
     relatedSlugs: ["word-counter", "line-counter", "case-converter", "lorem-ipsum-generator"],
@@ -1960,7 +1960,7 @@ export const TOOLS: ToolMeta[] = [
     path: "/text-tools/text-sorter",
     title: "Text Sorter",
     description:
-      "Sort lines alphabetically, numerically, or by length — in forward or reverse order with optional case-insensitive matching. Free text sorter, copy results instantly.",
+      "Sort lines alphabetically, numerically, or by length — in forward or reverse order with optional case-insensitive matching.",
     category: "text-tools",
     keywords: ["text sorter", "sort lines", "alphabetical sorter", "sort text online"],
     relatedSlugs: ["remove-duplicate-lines", "line-counter", "text-reverser"],
@@ -1993,7 +1993,7 @@ export const TOOLS: ToolMeta[] = [
     path: "/text-tools/remove-extra-spaces",
     title: "Remove Extra Spaces",
     description:
-      "Strip extra whitespace, trim leading and trailing spaces, and collapse blank lines in one step. Paste messy text and get clean output instantly — free extra space remover.",
+      "Strip extra whitespace, trim leading and trailing spaces, and collapse blank lines in one step. Paste messy text and get clean output instantly",
     category: "text-tools",
     keywords: ["remove extra spaces", "trim whitespace", "clean text", "remove whitespace"],
     relatedSlugs: ["remove-duplicate-lines", "word-counter", "text-sorter"],
@@ -2015,7 +2015,7 @@ export const TOOLS: ToolMeta[] = [
     path: "/text-tools/lorem-ipsum-generator",
     title: "Lorem Ipsum Generator",
     description:
-      "Generate dummy placeholder text by words, sentences, or paragraphs for mockups and designs. Set the exact length and copy in one click — free Lorem Ipsum generator.",
+      "Generate dummy placeholder text by words, sentences, or paragraphs for mockups and designs. Set the exact length and copy in one click",
     category: "text-tools",
     keywords: ["lorem ipsum generator", "placeholder text", "dummy text", "filler text", "lorem ipsum"],
     relatedSlugs: ["word-counter", "character-counter", "random-string-generator"],
@@ -2028,7 +2028,7 @@ export const TOOLS: ToolMeta[] = [
     aliasOf: "keyword-density-checker",
     path: "/text-tools/keyword-density-checker",
     title: "Keyword Density Checker",
-    description: "Analyze word frequency and keyword density in any text. Identifies top keywords and their percentages to help optimize content for SEO — free keyword density checker.",
+    description: "Analyze word frequency and keyword density in any text. Identifies top keywords and their percentages to help optimize content for SEO",
     category: "text-tools",
     keywords: ["keyword density checker", "keyword frequency", "text analysis", "keyword counter"],
     relatedSlugs: ["word-counter", "character-counter", "case-converter"],
@@ -2040,7 +2040,7 @@ export const TOOLS: ToolMeta[] = [
     aliasOf: "markdown-preview",
     path: "/text-tools/markdown-preview",
     title: "Markdown Preview",
-    description: "Write and render Markdown in real time with full GitHub Flavored Markdown support — tables, code blocks, task lists, and syntax highlighting. Free markdown preview.",
+    description: "Write and render Markdown in real time with full GitHub Flavored Markdown support — tables, code blocks, task lists, and syntax highlighting.",
     category: "text-tools",
     keywords: ["markdown preview", "markdown editor", "markdown viewer", "markdown online"],
     relatedSlugs: ["word-counter", "character-counter", "case-converter"],
@@ -2053,7 +2053,7 @@ export const TOOLS: ToolMeta[] = [
     path: "/generators/password-generator",
     title: "Password Generator",
     description:
-      "Create strong, random passwords with custom length, character sets, and symbols. Includes a real-time strength meter — free password generator, no account needed.",
+      "Create strong, random passwords with custom length, character sets, and symbols. Includes a real-time strength meter",
     category: "generators",
     keywords: ["password generator", "strong password", "random password", "secure password generator"],
     relatedSlugs: ["uuid-generator", "api-key-generator", "token-generator"],
@@ -2099,7 +2099,7 @@ export const TOOLS: ToolMeta[] = [
     path: "/generators/random-string-generator",
     title: "Random String Generator",
     description:
-      "Create random strings with custom length and character sets — uppercase, lowercase, digits, and symbols. Ideal for test data and unique identifiers — free random string generator.",
+      "Create random strings with custom length and character sets — uppercase, lowercase, digits, and symbols. Ideal for test data and unique identifiers",
     category: "generators",
     keywords: ["random string generator", "generate random string", "random text", "string generator"],
     relatedSlugs: ["password-generator", "api-key-generator", "random-number-generator"],
@@ -2203,7 +2203,7 @@ export const TOOLS: ToolMeta[] = [
     path: "/image-tools/image-to-base64",
     title: "Image to Base64",
     description:
-      "Encode JPG, PNG, or WebP images as Base64 strings for embedding directly in HTML, CSS, or JSON. Free image to base64 converter — no upload, runs in your browser.",
+      "Encode JPG, PNG, or WebP images as Base64 strings for embedding directly in HTML, CSS, or JSON. Free image to base64 converter",
     category: "image-tools",
     keywords: ["image to base64", "convert image to base64", "base64 image encoder"],
     relatedSlugs: ["base64-to-image", "base64-encoder-decoder", "image-compressor"],
@@ -2309,7 +2309,7 @@ export const TOOLS: ToolMeta[] = [
     path: "/date-time-tools/date-difference-calculator",
     title: "Date Difference Calculator",
     description:
-      "Find the exact number of days, weeks, months, and years between any two dates. Ideal for project planning and deadline tracking — free date difference calculator.",
+      "Find the exact number of days, weeks, months, and years between any two dates. Ideal for project planning and deadline tracking",
     category: "date-time-tools",
     keywords: ["date difference calculator", "days between dates", "calculate date difference", "time between dates"],
     relatedSlugs: ["age-calculator", "time-difference-calculator", "business-days-calculator", "date-generator", "relative-time-formatter"],
@@ -2387,7 +2387,7 @@ export const TOOLS: ToolMeta[] = [
     path: "/date-time-tools/timestamp-converter",
     title: "Unix Timestamp Converter",
     description:
-      "Convert Unix epoch timestamps to readable dates and back. Supports seconds and milliseconds, with output in UTC and your local timezone — free Unix timestamp converter.",
+      "Convert Unix epoch timestamps to readable dates and back. Supports seconds and milliseconds, with output in UTC and your local timezone",
     category: "date-time-tools",
     keywords: ["timestamp converter", "unix timestamp", "epoch converter", "unix time", "epoch to date"],
     relatedSlugs: ["date-formatter", "date-calculator", "timezone-converter"],
@@ -2456,7 +2456,7 @@ export const TOOLS: ToolMeta[] = [
     path: "/seo-tools/sitemap-generator",
     title: "Sitemap Generator",
     description:
-      "Enter website URLs to build a valid sitemap.xml with priority and change-frequency settings. Download and submit to Google Search Console — free sitemap generator.",
+      "Enter website URLs to build a valid sitemap.xml with priority and change-frequency settings. Download and submit to Google Search Console",
     category: "seo-tools",
     keywords: ["sitemap generator", "xml sitemap", "create sitemap", "sitemap.xml generator"],
     relatedSlugs: ["robots-txt-generator", "meta-tag-generator", "url-encode"],
@@ -2467,7 +2467,7 @@ export const TOOLS: ToolMeta[] = [
     path: "/seo-tools/keyword-density-checker",
     title: "Keyword Density Checker",
     description:
-      "Analyze word frequency and keyword density in any content. Identifies top keywords and their percentage to help avoid over-optimization — free keyword density checker.",
+      "Analyze word frequency and keyword density in any content. Identifies top keywords and their percentage to help avoid over-optimization",
     category: "seo-tools",
     keywords: ["keyword density checker", "keyword frequency", "seo keyword analysis", "keyword counter"],
     relatedSlugs: ["word-counter", "meta-tag-generator", "slug-generator"],
@@ -2524,7 +2524,7 @@ export const TOOLS: ToolMeta[] = [
     aliasOf: "slug-generator",
     path: "/seo-tools/slug-generator",
     title: "Slug Generator",
-    description: "Convert any title or phrase into a URL-friendly slug. Strips special characters, handles Unicode, and supports hyphen or underscore separators — free slug generator.",
+    description: "Convert any title or phrase into a URL-friendly slug. Strips special characters, handles Unicode, and supports hyphen or underscore separators",
     category: "seo-tools",
     keywords: ["slug generator", "url slug", "seo slug", "permalink generator", "url friendly"],
     relatedSlugs: ["meta-tag-generator", "url-encode", "keyword-density-checker"],
@@ -2535,7 +2535,7 @@ export const TOOLS: ToolMeta[] = [
     path: "/seo-tools/domain-age-checker",
     title: "Domain Age Checker",
     description:
-      "Look up any domain's registration date and exact age in years. Useful for SEO research, competitor analysis, and domain buying decisions — free domain age checker.",
+      "Look up any domain's registration date and exact age in years. Useful for SEO research, competitor analysis, and domain buying decisions",
     category: "seo-tools",
     keywords: ["domain age checker", "check domain age", "whois age", "domain registration date"],
     relatedSlugs: ["robots-txt-generator", "meta-tag-generator", "sitemap-generator"],
@@ -2582,7 +2582,7 @@ export const TOOLS: ToolMeta[] = [
     path: "/design-tools/gradient-generator",
     title: "Gradient Generator",
     description:
-      "Create linear, radial, and conic CSS gradients with a visual editor. Preview changes in real time and copy the finished CSS with one click — free gradient generator.",
+      "Create linear, radial, and conic CSS gradients with a visual editor. Preview changes in real time and copy the finished CSS with one click",
     category: "design-tools",
     keywords: ["gradient generator", "css gradient", "linear gradient", "gradient maker", "background gradient"],
     relatedSlugs: ["color-picker", "css-box-shadow-generator", "hex-to-rgb", "favicon-generator"],
@@ -2673,7 +2673,7 @@ export const TOOLS: ToolMeta[] = [
     path: "/utility-tools/battery-health-checker",
     title: "Battery Health Checker",
     description:
-      "View your device's battery level, charging status, and estimated time remaining directly in your browser. Works on laptops and mobiles — free battery health checker.",
+      "View your device's battery level, charging status, and estimated time remaining directly in your browser. Works on laptops and mobiles",
     category: "utility-tools",
     keywords: ["battery health checker", "battery level", "battery status", "battery info"],
     relatedSlugs: ["device-info-checker", "screen-resolution-checker", "speedometer"],
@@ -2742,7 +2742,7 @@ export const TOOLS: ToolMeta[] = [
     path: "/pdf-tools/pdf-compressor",
     title: "PDF Compressor",
     description:
-      "Reduce PDF file size in seconds with lossless quality preservation or high-compression JPEG re-rendering. Free pdf compressor — shows before and after file size.",
+      "Reduce PDF file size in seconds with lossless quality preservation or high-compression JPEG re-rendering. Free pdf compressor",
     category: "pdf-tools",
     keywords: ["pdf compressor", "compress pdf", "reduce pdf size", "pdf size reducer", "pdf optimizer", "shrink pdf"],
     relatedSlugs: ["pdf-merger", "pdf-splitter", "pdf-rotate", "pdf-page-number"],
@@ -2787,7 +2787,7 @@ export const TOOLS: ToolMeta[] = [
     path: "/pdf-tools/pdf-page-number",
     title: "PDF Page Numbering",
     description:
-      "Add customizable page numbers to any PDF. Choose position, starting number, font size, color, and prefix/suffix text with a live preview — free pdf page numbering.",
+      "Add customizable page numbers to any PDF. Choose position, starting number, font size, color, and prefix/suffix text with a live preview",
     category: "pdf-tools",
     keywords: ["pdf page number", "add page numbers pdf", "pdf numbering", "pdf footer", "pdf header numbering"],
     relatedSlugs: ["pdf-merger", "pdf-rotate", "pdf-compressor"],
@@ -2822,7 +2822,7 @@ export const TOOLS: ToolMeta[] = [
     aliasOf: "pptx-to-pdf",
     path: "/pdf-tools/pptx-to-pdf",
     title: "PowerPoint to PDF Converter",
-    description: "Upload a .ppt or .pptx presentation and convert it to PDF preserving all slides and formatting. Files are deleted after download — free PowerPoint to pdf converter.",
+    description: "Upload a .ppt or .pptx presentation and convert it to PDF preserving all slides and formatting. Files are deleted after download",
     category: "pdf-tools",
     keywords: ["pptx to pdf", "powerpoint to pdf", "convert ppt to pdf", "presentation to pdf"],
     relatedSlugs: ["word-to-pdf", "pdf-merger", "pdf-compressor"],
@@ -2845,7 +2845,7 @@ export const TOOLS: ToolMeta[] = [
     slug: "code-comparator",
     path: "/comparators/comparator",
     title: "Master Comparator",
-    description: "Diff code in 20+ languages side by side with Monaco-powered syntax highlighting. Pick a language from the dropdown and spot every addition and deletion — free code comparator.",
+    description: "Diff code in 20+ languages side by side with Monaco-powered syntax highlighting. Pick a language from the dropdown and spot every addition and deletion",
     category: "comparators",
     keywords: ["code diff", "code compare", "diff tool", "text comparator", "side by side diff", "code comparison"],
     relatedSlugs: ["compare-json", "compare-text", "compare-js", "compare-python", "code-snapshot", "compare-sql"],
