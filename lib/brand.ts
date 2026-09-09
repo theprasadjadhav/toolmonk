@@ -22,6 +22,9 @@ export const LOGO_PATH = "/logo.svg";
 /** next/image src for the app icon (used in schema.org) */
 export const ICON_PATH = "/icon.svg";
 
+/** PNG logo for structured data (Google prefers raster over SVG) */
+export const LOGO_PNG_PATH = "/logo-512.png";
+
 /**
  * Filename of the logo inside /public — used by OG image routes that read
  * the file with fs.readFileSync at build/request time.

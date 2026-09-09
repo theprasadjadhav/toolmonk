@@ -1,5 +1,5 @@
 import type { FAQItem } from "@/lib/tools/types";
-import { BRAND_NAME, BRAND_DESCRIPTION, ICON_PATH } from "@/lib/brand";
+import { BRAND_NAME, BRAND_DESCRIPTION, ICON_PATH, LOGO_PNG_PATH } from "@/lib/brand";
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://toolmonk.net";
@@ -106,7 +106,7 @@ export function buildOrganizationSchema() {
     url: BASE_URL,
     logo: {
       "@type": "ImageObject",
-      url: `${BASE_URL}${ICON_PATH}`,
+      url: `${BASE_URL}${LOGO_PNG_PATH}`,
     },
     description: BRAND_DESCRIPTION,
   };
